@@ -66,6 +66,6 @@ Source of truth: **ITUE301 Open-Book Practical Examination — Set A: SwiftParce
 - [x] Complete 3-5 line Scaling Analysis in `README.md` (`node-cache`, `EventEmitter`, stateless design)
 
 ## Submission & Evidence
-- [x] Capture `MyParcelsPage` screenshot (`evidence/my-parcels.png`) and save build/console logs (`evidence/build-before.txt`, `evidence/build-after.txt`, `evidence/task5-console.txt`)
-- [x] Generate academic PDF report `24CE137_SetA_Report.pdf` (manual Postman, Slow 3G DevTools, and Atlas screenshots noted for user insertion)
+- [x] Capture all 7 required screenshots in `evidence/` (`my-parcels.png`, `postman-book-201.jpg`, `postman-error-409.jpg`, `devtools-lazy-agent.jpg`, `postman-cache-miss.jpg`, `postman-cache-hit.jpg`, `console-notify.png`, `atlas-parcel.jpg`) and build/console logs
+- [x] Generate plain student-style `24CE137_SetA_Report.pdf` with all genuine screenshots embedded
 - [x] Verify public GitHub repository (`owwll/itue301_exam_24ce137_c2`) and final commit SHA
