@@ -1,3 +1,4 @@
+import { Suspense, lazy } from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { Toaster } from 'sonner';
 import { AuthProvider } from '@/context/AuthContext';
@@ -6,7 +7,16 @@ import ProtectedRoute from '@/components/ProtectedRoute';
 import LoginPage from '@/pages/LoginPage';
 import BookParcelPage from '@/pages/BookParcelPage';
 import MyParcelsPage from '@/pages/MyParcelsPage';
-import AgentPanel from '@/pages/AgentPanel';
+
+const AgentPanel = lazy(() => import('@/pages/AgentPanel'));
+
+function AgentLoadingFallback() {
+  return (
+    <div className="mx-auto flex max-w-5xl items-center justify-center px-4 py-16 text-sm font-medium text-[#253D32]">
+      Loading agent tools…
+    </div>
+  );
+}
 
 function App() {
   return (
@@ -36,7 +46,9 @@ function App() {
               path="/agent"
               element={
                 <ProtectedRoute requiredRole="agent">
-                  <AgentPanel />
+                  <Suspense fallback={<AgentLoadingFallback />}>
+                    <AgentPanel />
+                  </Suspense>
                 </ProtectedRoute>
               }
             />

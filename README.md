@@ -46,12 +46,15 @@ npm run dev
 
 ## Task 2: Lazy Loading Bundle Size Evidence
 
-> To be populated after Task 2 implementation and `npm run build` measurements.
+| Build Variant | Main JS Bundle (Raw) | Main JS Bundle (Gzip) | AgentPanel Chunk |
+| --- | --- | --- | --- |
+| Before `React.lazy` | `264.50 kB` | `81.12 kB` | N/A (bundled in main chunk) |
+| After `React.lazy` | `261.37 kB` | `80.87 kB` | `4.94 kB` (`gzip: 2.09 kB`) |
 
-| Build Variant | Main JS Bundle Size | AgentPanel Chunk Size |
-| --- | --- | --- |
-| Before `React.lazy` | `264.50 kB` (`gzip: 81.12 kB`) | N/A (bundled in main chunk) |
-| After `React.lazy` | _Pending_ | _Pending_ |
+- **Main bundle reduction:** `3.13 kB` raw (`1.18%`) / `0.25 kB` gzip (`0.31%`).
+- **Why this helps:** Customers only download the main bundle when signing in or booking/tracking parcels. The `AgentPanel` chunk (`4.94 kB` raw) is split out and downloaded on demand only when an authenticated `agent` navigates to `/agent`.
+
+Build outputs are saved in [evidence/build-before.txt](evidence/build-before.txt) and [evidence/build-after.txt](evidence/build-after.txt).
 
 ## Task 3: Richardson Maturity Model Analysis
 

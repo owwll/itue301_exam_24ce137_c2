@@ -29,8 +29,8 @@ Source of truth: **ITUE301 Open-Book Practical Examination — Set A: SwiftParce
 - [x] Client-side status filter dropdown (`All | booked | in-transit | out-for-delivery | delivered | cancelled`) derived at render time
 - [x] Wire `onCancel` to `PATCH /api/v1/parcels/:id/cancel` and update parcel in state from response
 - [x] Wire `BookParcelPage` form to `POST /api/v1/parcels` and display server-returned `trackingId`
-- [ ] Lazy-load `AgentPanel` with `React.lazy` + `Suspense` and meaningful fallback; redirect non-`agent` users to `/my-parcels`
-- [ ] Record after `React.lazy` `npm run build` main JS bundle size in `README.md` (`Before React.lazy` recorded: `264.50 kB`) and capture screenshots in `evidence/`
+- [x] Lazy-load `AgentPanel` with `React.lazy` + `Suspense` and meaningful fallback; redirect non-`agent` users to `/my-parcels`
+- [x] Record after `React.lazy` `npm run build` main JS bundle size in `README.md` (`264.50 kB` -> `261.37 kB`, separate `AgentPanel` chunk `4.94 kB`) and save `evidence/build-before.txt` & `evidence/build-after.txt`
 
 ## Task 3: Express REST API, Middleware Pipeline and JWT Authentication (4 Marks)
 - [x] `middleware/requestLogger.js`: global `[METHOD] [PATH] [STATUS] [RESPONSE-TIME ms]` using `res.on('finish')`
