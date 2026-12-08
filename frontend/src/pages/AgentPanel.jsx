@@ -23,6 +23,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Select } from '@/components/ui/select';
 import { Badge } from '@/components/ui/badge';
+import { Switch } from '@/components/ui/switch';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { cn } from '@/lib/utils';
@@ -59,6 +60,7 @@ function AgentPanel() {
   const [advancingId, setAdvancingId] = useState(null);
 
   const [trackingIdInput, setTrackingIdInput] = useState('');
+  const [trackingTouched, setTrackingTouched] = useState(false);
   const [updatingManual, setUpdatingManual] = useState(false);
   const [statusError, setStatusError] = useState('');
 
@@ -153,22 +155,24 @@ function AgentPanel() {
     }
   };
 
+  const trimmedTracking = trackingIdInput.trim();
+  const trackingFieldError =
+    trimmedTracking.length < 4 ? 'Enter a valid tracking ID or parcel ObjectId.' : '';
+  const isManualValid = !trackingFieldError;
+
   const handleManualAdvance = async (e) => {
     e.preventDefault();
     setStatusError('');
 
-    const id = trackingIdInput.trim();
-    if (!id) {
-      setStatusError('Enter a parcel tracking ID or ObjectId.');
-      return;
-    }
+    if (!isManualValid) return;
 
     setUpdatingManual(true);
     try {
-      const data = await advanceParcelStatus(id, token);
+      const data = await advanceParcelStatus(trimmedTracking, token);
       applyParcelUpdate(data.parcel);
       toast.success(`Parcel ${data.parcel.trackingId} moved to ${data.parcel.status}`);
       setTrackingIdInput('');
+      setTrackingTouched(false);
     } catch (err) {
       if (err.status === 401) {
         logout();
@@ -224,18 +228,30 @@ function AgentPanel() {
               </Alert>
             )}
 
-            <form onSubmit={handleManualAdvance} className="space-y-4">
+            <form onSubmit={handleManualAdvance} className="space-y-4" noValidate>
               <div className="space-y-1.5">
                 <Label htmlFor="trackingIdInput">Parcel Tracking ID or ID</Label>
                 <Input
                   id="trackingIdInput"
                   value={trackingIdInput}
-                  onChange={(e) => setTrackingIdInput(e.target.value)}
+                  onChange={(e) => {
+                    setTrackingIdInput(e.target.value);
+                    setTrackingTouched(true);
+                  }}
+                  onBlur={() => setTrackingTouched(true)}
                   placeholder="e.g. SP1796717521755308"
+                  aria-invalid={Boolean(trackingTouched && trackingFieldError)}
                 />
+                {trackingTouched && trackingFieldError && (
+                  <p className="text-xs text-red-600">{trackingFieldError}</p>
+                )}
               </div>
 
-              <Button type="submit" disabled={updatingManual} className="w-full">
+              <Button
+                type="submit"
+                disabled={updatingManual || !isManualValid}
+                className="w-full"
+              >
                 {updatingManual ? (
                   <Loader2 className="h-4 w-4 animate-spin" />
                 ) : (
@@ -280,22 +296,16 @@ function AgentPanel() {
                       </div>
                     </div>
 
-                    <div className="flex items-center gap-2.5">
+                    <div className="flex items-center gap-3">
                       <Badge variant={hub.isOperational ? 'default' : 'outline'}>
                         {hub.isOperational ? 'Operational' : 'Offline'}
                       </Badge>
-                      <Button
-                        size="sm"
-                        variant="outline"
+                      <Switch
+                        checked={Boolean(hub.isOperational)}
                         disabled={togglingId === hub._id}
-                        onClick={() => handleToggleHub(hub._id)}
-                      >
-                        {togglingId === hub._id ? (
-                          <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                        ) : (
-                          'Toggle'
-                        )}
-                      </Button>
+                        onCheckedChange={() => handleToggleHub(hub._id)}
+                        aria-label={`Toggle ${hub.name} operational status`}
+                      />
                     </div>
                   </div>
                 ))}

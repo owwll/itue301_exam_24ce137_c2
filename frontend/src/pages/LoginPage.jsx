@@ -9,6 +9,10 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Alert, AlertDescription } from '@/components/ui/alert';
+import PasswordStrengthMeter, { evaluatePassword } from '@/components/ui/password-strength';
+
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const PHONE_REGEX = /^\d{10}$/;
 
 function LoginPage() {
   const { token, role, login } = useAuth();
@@ -19,49 +23,81 @@ function LoginPage() {
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
   const [password, setPassword] = useState('');
+  const [touched, setTouched] = useState({});
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState('');
+  const [serverError, setServerError] = useState('');
 
   if (token) {
     const target = role === 'agent' ? '/agent' : role === 'admin' ? '/admin' : '/my-parcels';
     return <Navigate to={target} replace />;
   }
 
+  const markTouched = (field) => setTouched((prev) => ({ ...prev, [field]: true }));
+
   const switchMode = (nextMode) => {
     setMode(nextMode);
-    setError('');
+    setServerError('');
+    setTouched({});
+  };
+
+  // Real-time field validation
+  const nameError =
+    mode === 'register' && name.trim().length < 2
+      ? 'Full name must be at least 2 characters.'
+      : '';
+
+  const emailError = !EMAIL_REGEX.test(email.trim())
+    ? 'Enter a valid email address.'
+    : '';
+
+  const phoneError =
+    mode === 'register' && !PHONE_REGEX.test(phone)
+      ? 'Enter a valid 10-digit mobile number.'
+      : '';
+
+  const passwordEval = evaluatePassword(password);
+  const passwordError =
+    mode === 'register'
+      ? !passwordEval.isStrong
+        ? 'Use 8+ chars with uppercase, lowercase, number, and symbol.'
+        : ''
+      : password.length === 0
+        ? 'Password is required.'
+        : '';
+
+  const isFormValid =
+    mode === 'register'
+      ? !nameError && !emailError && !phoneError && !passwordError
+      : !emailError && !passwordError;
+
+  const handlePhoneChange = (e) => {
+    const digitsOnly = e.target.value.replace(/\D/g, '').slice(0, 10);
+    setPhone(digitsOnly);
+    markTouched('phone');
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setError('');
+    setServerError('');
 
-    const trimmedEmail = email.trim();
-    if (!trimmedEmail || !password) {
-      setError('Please enter your email and password.');
-      return;
-    }
-
-    if (mode === 'register' && !name.trim()) {
-      setError('Please enter your full name.');
-      return;
-    }
+    if (!isFormValid) return;
 
     setLoading(true);
     try {
       if (mode === 'register') {
         await registerUser({
           name: name.trim(),
-          email: trimmedEmail,
+          email: email.trim(),
           password,
-          phone: phone.trim() || undefined
+          phone: `+91${phone}`
         });
         toast.success('Account created. Sign in with your credentials.');
         setMode('login');
         setPassword('');
+        setTouched({});
       } else {
-        const data = await loginUser({ email: trimmedEmail, password });
+        const data = await loginUser({ email: email.trim(), password });
         login(data.customer, data.token);
         toast.success(`Signed in as ${data.customer.name}`);
         const target =
@@ -73,7 +109,7 @@ function LoginPage() {
         navigate(target);
       }
     } catch (err) {
-      setError(err.message || 'Authentication failed. Please try again.');
+      setServerError(err.message || 'Authentication failed. Please try again.');
     } finally {
       setLoading(false);
     }
@@ -114,7 +150,7 @@ function LoginPage() {
             </li>
             <li className="flex items-start gap-3">
               <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#D5A34A]" />
-              <span>Role-protected workflows for customers and delivery agents</span>
+              <span>Role-protected workflows for customers, delivery agents, and admins</span>
             </li>
           </ul>
         </div>
@@ -162,10 +198,10 @@ function LoginPage() {
           </CardHeader>
 
           <CardContent>
-            {error && (
+            {serverError && (
               <Alert variant="destructive" className="mb-4">
                 <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
-                <AlertDescription>{error}</AlertDescription>
+                <AlertDescription>{serverError}</AlertDescription>
               </Alert>
             )}
 
@@ -176,11 +212,18 @@ function LoginPage() {
                   <Input
                     id="name"
                     value={name}
-                    onChange={(e) => setName(e.target.value)}
+                    onChange={(e) => {
+                      setName(e.target.value);
+                      markTouched('name');
+                    }}
+                    onBlur={() => markTouched('name')}
                     placeholder="Aarav Patel"
                     autoComplete="name"
-                    required
+                    aria-invalid={Boolean(touched.name && nameError)}
                   />
+                  {touched.name && nameError && (
+                    <p className="text-xs text-red-600">{nameError}</p>
+                  )}
                 </div>
               )}
 
@@ -190,24 +233,44 @@ function LoginPage() {
                   id="email"
                   type="email"
                   value={email}
-                  onChange={(e) => setEmail(e.target.value)}
+                  onChange={(e) => {
+                    setEmail(e.target.value);
+                    markTouched('email');
+                  }}
+                  onBlur={() => markTouched('email')}
                   placeholder="name@example.com"
                   autoComplete="email"
-                  required
+                  aria-invalid={Boolean(touched.email && emailError)}
                 />
+                {touched.email && emailError && (
+                  <p className="text-xs text-red-600">{emailError}</p>
+                )}
               </div>
 
               {mode === 'register' && (
                 <div className="space-y-1.5">
                   <Label htmlFor="phone">Phone Number</Label>
-                  <Input
-                    id="phone"
-                    type="tel"
-                    value={phone}
-                    onChange={(e) => setPhone(e.target.value)}
-                    placeholder="9876543210"
-                    autoComplete="tel"
-                  />
+                  <div className="flex items-stretch">
+                    <span className="inline-flex items-center rounded-l-md border border-r-0 border-[#D4D8CE] bg-[#F7F7F2] px-3 text-sm font-medium text-[#253D32] select-none">
+                      +91
+                    </span>
+                    <Input
+                      id="phone"
+                      type="tel"
+                      inputMode="numeric"
+                      value={phone}
+                      onChange={handlePhoneChange}
+                      onBlur={() => markTouched('phone')}
+                      placeholder="9876543210"
+                      autoComplete="tel-national"
+                      maxLength={10}
+                      className="rounded-l-none"
+                      aria-invalid={Boolean(touched.phone && phoneError)}
+                    />
+                  </div>
+                  {touched.phone && phoneError && (
+                    <p className="text-xs text-red-600">{phoneError}</p>
+                  )}
                 </div>
               )}
 
@@ -218,11 +281,15 @@ function LoginPage() {
                     id="password"
                     type={showPassword ? 'text' : 'password'}
                     value={password}
-                    onChange={(e) => setPassword(e.target.value)}
+                    onChange={(e) => {
+                      setPassword(e.target.value);
+                      markTouched('password');
+                    }}
+                    onBlur={() => markTouched('password')}
                     placeholder="Enter your password"
                     autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
                     className="pr-10"
-                    required
+                    aria-invalid={Boolean(touched.password && passwordError)}
                   />
                   <button
                     type="button"
@@ -233,9 +300,16 @@ function LoginPage() {
                     {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                   </button>
                 </div>
+                {touched.password && passwordError && (
+                  <p className="text-xs text-red-600">{passwordError}</p>
+                )}
+                <PasswordStrengthMeter
+                  password={password}
+                  showChecklist={mode === 'register'}
+                />
               </div>
 
-              <Button type="submit" className="w-full" disabled={loading}>
+              <Button type="submit" className="w-full" disabled={loading || !isFormValid}>
                 {loading && <Loader2 className="h-4 w-4 animate-spin" />}
                 {mode === 'login' ? 'Sign In' : 'Create Account'}
               </Button>

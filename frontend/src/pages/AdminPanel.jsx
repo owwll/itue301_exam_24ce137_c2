@@ -25,6 +25,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Select } from '@/components/ui/select';
 import { Badge } from '@/components/ui/badge';
+import { Switch } from '@/components/ui/switch';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { cn } from '@/lib/utils';
@@ -50,6 +51,7 @@ function AdminPanel() {
   const [hubName, setHubName] = useState('');
   const [hubCity, setHubCity] = useState('');
   const [hubPincode, setHubPincode] = useState('');
+  const [hubTouched, setHubTouched] = useState({});
   const [creatingHub, setCreatingHub] = useState(false);
   const [togglingId, setTogglingId] = useState(null);
   const [updatingUserId, setUpdatingUserId] = useState(null);
@@ -94,12 +96,18 @@ function AdminPanel() {
     return <Navigate to="/my-parcels" replace />;
   }
 
+  const markHubTouched = (field) => setHubTouched((prev) => ({ ...prev, [field]: true }));
+
+  const hubNameError = hubName.trim().length < 2 ? 'Hub name must be at least 2 characters.' : '';
+  const hubCityError = hubCity.trim().length < 2 ? 'City must be at least 2 characters.' : '';
+  const hubPincodeError = !/^\d{6}$/.test(hubPincode)
+    ? 'Pincode must be exactly 6 digits.'
+    : '';
+  const isHubFormValid = !hubNameError && !hubCityError && !hubPincodeError;
+
   const handleCreateHub = async (e) => {
     e.preventDefault();
-    if (!hubName.trim() || !hubCity.trim() || !/^\d{6}$/.test(hubPincode.trim())) {
-      toast.error('Enter hub name, city, and a 6-digit pincode.');
-      return;
-    }
+    if (!isHubFormValid) return;
 
     setCreatingHub(true);
     try {
@@ -107,7 +115,7 @@ function AdminPanel() {
         {
           name: hubName.trim(),
           city: hubCity.trim(),
-          pincode: hubPincode.trim(),
+          pincode: hubPincode,
           isOperational: true
         },
         token
@@ -116,6 +124,7 @@ function AdminPanel() {
       setHubName('');
       setHubCity('');
       setHubPincode('');
+      setHubTouched({});
       toast.success(`Hub "${data.hub.name}" added`);
     } catch (err) {
       if (err.status === 401) {
@@ -190,15 +199,23 @@ function AdminPanel() {
             <CardDescription>Register a new regional hub in MongoDB Atlas.</CardDescription>
           </CardHeader>
           <CardContent>
-            <form onSubmit={handleCreateHub} className="space-y-3">
+            <form onSubmit={handleCreateHub} className="space-y-3" noValidate>
               <div className="space-y-1.5">
                 <Label htmlFor="hubName">Hub Name</Label>
                 <Input
                   id="hubName"
                   value={hubName}
-                  onChange={(e) => setHubName(e.target.value)}
+                  onChange={(e) => {
+                    setHubName(e.target.value);
+                    markHubTouched('name');
+                  }}
+                  onBlur={() => markHubTouched('name')}
                   placeholder="Rajkot Main Hub"
+                  aria-invalid={Boolean(hubTouched.name && hubNameError)}
                 />
+                {hubTouched.name && hubNameError && (
+                  <p className="text-xs text-red-600">{hubNameError}</p>
+                )}
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div className="space-y-1.5">
@@ -206,22 +223,39 @@ function AdminPanel() {
                   <Input
                     id="hubCity"
                     value={hubCity}
-                    onChange={(e) => setHubCity(e.target.value)}
+                    onChange={(e) => {
+                      setHubCity(e.target.value);
+                      markHubTouched('city');
+                    }}
+                    onBlur={() => markHubTouched('city')}
                     placeholder="Rajkot"
+                    aria-invalid={Boolean(hubTouched.city && hubCityError)}
                   />
+                  {hubTouched.city && hubCityError && (
+                    <p className="text-xs text-red-600">{hubCityError}</p>
+                  )}
                 </div>
                 <div className="space-y-1.5">
                   <Label htmlFor="hubPincode">Pincode</Label>
                   <Input
                     id="hubPincode"
+                    inputMode="numeric"
                     value={hubPincode}
-                    onChange={(e) => setHubPincode(e.target.value)}
+                    onChange={(e) => {
+                      setHubPincode(e.target.value.replace(/\D/g, '').slice(0, 6));
+                      markHubTouched('pincode');
+                    }}
+                    onBlur={() => markHubTouched('pincode')}
                     placeholder="360001"
                     maxLength={6}
+                    aria-invalid={Boolean(hubTouched.pincode && hubPincodeError)}
                   />
+                  {hubTouched.pincode && hubPincodeError && (
+                    <p className="text-xs text-red-600">{hubPincodeError}</p>
+                  )}
                 </div>
               </div>
-              <Button type="submit" disabled={creatingHub} className="w-full">
+              <Button type="submit" disabled={creatingHub || !isHubFormValid} className="w-full">
                 {creatingHub ? (
                   <Loader2 className="h-4 w-4 animate-spin" />
                 ) : (
@@ -257,18 +291,16 @@ function AdminPanel() {
                         {hub.city} · {hub.pincode}
                       </p>
                     </div>
-                    <div className="flex items-center gap-2">
+                    <div className="flex items-center gap-3">
                       <Badge variant={hub.isOperational ? 'default' : 'outline'}>
                         {hub.isOperational ? 'Operational' : 'Offline'}
                       </Badge>
-                      <Button
-                        size="sm"
-                        variant="outline"
+                      <Switch
+                        checked={Boolean(hub.isOperational)}
                         disabled={togglingId === hub._id}
-                        onClick={() => handleToggleHub(hub._id)}
-                      >
-                        Toggle
-                      </Button>
+                        onCheckedChange={() => handleToggleHub(hub._id)}
+                        aria-label={`Toggle ${hub.name} operational status`}
+                      />
                     </div>
                   </div>
                 ))}

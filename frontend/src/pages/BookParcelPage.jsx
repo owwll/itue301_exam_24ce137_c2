@@ -24,6 +24,7 @@ function BookParcelPage() {
   const [destinationCity, setDestinationCity] = useState('');
   const [weightKg, setWeightKg] = useState('1');
   const [serviceType, setServiceType] = useState('standard');
+  const [touched, setTouched] = useState({});
 
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState('');
@@ -58,9 +59,15 @@ function BookParcelPage() {
     };
   }, []);
 
+  const markTouched = (field) => setTouched((prev) => ({ ...prev, [field]: true }));
+
   // Derived directly during render from controlled state (never stored in independent state)
   const numericWeight = Number(weightKg);
-  const isWeightValid = Number.isFinite(numericWeight) && numericWeight >= 0.1 && numericWeight <= 30;
+  const isWeightValid =
+    weightKg !== '' &&
+    Number.isFinite(numericWeight) &&
+    numericWeight >= 0.1 &&
+    numericWeight <= 30;
   const estimatedCharge =
     Number.isFinite(numericWeight) && numericWeight > 0
       ? Math.round((50 + 20 * numericWeight) * (serviceType === 'express' ? 1.5 : 1))
@@ -68,23 +75,27 @@ function BookParcelPage() {
 
   const selectedHub = hubs.find((h) => h._id === originHubId);
 
+  const hubError = !originHubId
+    ? 'Please select an operational origin hub.'
+    : selectedHub && !selectedHub.isOperational
+      ? 'Selected origin hub is currently offline.'
+      : '';
+  const cityError =
+    destinationCity.trim().length < 2
+      ? 'Enter a destination city (at least 2 characters).'
+      : '';
+  const weightError = !isWeightValid
+    ? 'Weight must be between 0.1 kg and 30 kg.'
+    : '';
+
+  const isBookingValid = !hubError && !cityError && !weightError;
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     setSubmitError('');
     setBookedParcel(null);
 
-    if (!originHubId) {
-      setSubmitError('Please select an operational origin hub.');
-      return;
-    }
-    if (!destinationCity.trim()) {
-      setSubmitError('Please enter a destination city.');
-      return;
-    }
-    if (!isWeightValid) {
-      setSubmitError('Weight must be between 0.1 kg and 30 kg.');
-      return;
-    }
+    if (!isBookingValid) return;
 
     setSubmitting(true);
     try {
@@ -102,6 +113,7 @@ function BookParcelPage() {
       setDestinationCity('');
       setWeightKg('1');
       setServiceType('standard');
+      setTouched({});
     } catch (err) {
       if (err.status === 401) {
         logout();
@@ -169,7 +181,7 @@ function BookParcelPage() {
               </Alert>
             )}
 
-            <form onSubmit={handleSubmit} className="space-y-4">
+            <form onSubmit={handleSubmit} className="space-y-4" noValidate>
               <div className="space-y-1.5">
                 <Label htmlFor="originHub">Origin Hub</Label>
                 {hubsLoading ? (
@@ -178,8 +190,10 @@ function BookParcelPage() {
                   <Select
                     id="originHub"
                     value={originHubId}
-                    onChange={(e) => setOriginHubId(e.target.value)}
-                    required
+                    onChange={(e) => {
+                      setOriginHubId(e.target.value);
+                      markTouched('originHub');
+                    }}
                   >
                     <option value="">Select an origin hub</option>
                     {hubs.map((hub) => (
@@ -190,6 +204,9 @@ function BookParcelPage() {
                     ))}
                   </Select>
                 )}
+                {touched.originHub && hubError && (
+                  <p className="text-xs text-red-600">{hubError}</p>
+                )}
               </div>
 
               <div className="space-y-1.5">
@@ -197,10 +214,17 @@ function BookParcelPage() {
                 <Input
                   id="destinationCity"
                   value={destinationCity}
-                  onChange={(e) => setDestinationCity(e.target.value)}
+                  onChange={(e) => {
+                    setDestinationCity(e.target.value);
+                    markTouched('destinationCity');
+                  }}
+                  onBlur={() => markTouched('destinationCity')}
                   placeholder="e.g. Mumbai"
-                  required
+                  aria-invalid={Boolean(touched.destinationCity && cityError)}
                 />
+                {touched.destinationCity && cityError && (
+                  <p className="text-xs text-red-600">{cityError}</p>
+                )}
               </div>
 
               <div className="grid gap-4 sm:grid-cols-2">
@@ -213,10 +237,18 @@ function BookParcelPage() {
                     max="30"
                     step="0.1"
                     value={weightKg}
-                    onChange={(e) => setWeightKg(e.target.value)}
-                    required
+                    onChange={(e) => {
+                      setWeightKg(e.target.value);
+                      markTouched('weightKg');
+                    }}
+                    onBlur={() => markTouched('weightKg')}
+                    aria-invalid={Boolean(touched.weightKg && weightError)}
                   />
-                  <p className="text-xs text-[#5C6660]">Allowed range: 0.1 – 30 kg</p>
+                  {touched.weightKg && weightError ? (
+                    <p className="text-xs text-red-600">{weightError}</p>
+                  ) : (
+                    <p className="text-xs text-[#5C6660]">Allowed range: 0.1 – 30 kg</p>
+                  )}
                 </div>
 
                 <div className="space-y-1.5">
@@ -232,7 +264,11 @@ function BookParcelPage() {
                 </div>
               </div>
 
-              <Button type="submit" className="w-full" disabled={submitting || hubsLoading}>
+              <Button
+                type="submit"
+                className="w-full"
+                disabled={submitting || hubsLoading || !isBookingValid}
+              >
                 {submitting ? (
                   <Loader2 className="h-4 w-4 animate-spin" />
                 ) : (
