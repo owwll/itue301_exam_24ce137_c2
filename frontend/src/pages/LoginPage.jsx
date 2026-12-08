@@ -118,45 +118,47 @@ function LoginPage() {
 
   return (
     <div className="min-h-screen bg-[#F7F7F2] lg:grid lg:grid-cols-12">
-      <aside className="flex flex-col justify-between bg-[#BC1C68] px-6 py-10 text-white lg:col-span-5 lg:px-12 lg:py-14">
+      <aside className="flex flex-col justify-between border-b border-[#E2E4DC] bg-white px-6 py-10 text-[#1A241F] lg:col-span-5 lg:border-b-0 lg:border-r lg:px-12 lg:py-14">
         <div>
           <div className="flex items-center gap-3">
-            <div className="squircle rounded-[12px] border border-white/25 bg-white/15 p-0.5 shadow-sm">
-              <SwiftParcelLogo className="h-9 w-9" />
-            </div>
+            <SwiftParcelLogo className="h-10 w-10 shadow-sm" />
             <div>
-              <span className="font-display text-xl font-bold tracking-tight text-white">SwiftParcel</span>
-              <span className="block text-xs font-medium text-white/85">Regional Courier Platform</span>
+              <span className="font-display text-xl font-bold tracking-tight text-[#1A241F]">
+                SwiftParcel
+              </span>
+              <span className="block text-xs font-medium text-[#5C6660]">
+                Regional Courier Platform
+              </span>
             </div>
           </div>
 
-          <div className="mt-12 max-w-md">
-            <h1 className="font-display text-2xl font-bold leading-snug text-white sm:text-3xl">
+          <div className="mt-10 max-w-md">
+            <h1 className="font-display text-2xl font-bold leading-snug text-[#1A241F] sm:text-3xl">
               Reliable parcel booking and live dispatch tracking.
             </h1>
-            <p className="mt-3 text-sm leading-relaxed text-white/90">
+            <p className="mt-3 text-sm leading-relaxed text-[#5C6660]">
               Book shipments from operational regional hubs, calculate transparent charges upfront,
               and follow every stage from pickup to delivery.
             </p>
           </div>
 
-          <ul className="mt-10 space-y-4 text-sm font-medium text-white">
-            <li className="flex items-start gap-3">
-              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-white" />
+          <ul className="mt-8 space-y-3 text-sm text-[#1A241F]">
+            <li className="squircle flex items-center gap-3 rounded-[12px] border border-[#EEF0E9] bg-[#F7F7F2]/70 px-3.5 py-2.5">
+              <MapPin className="h-4 w-4 shrink-0 text-[#BC1C68]" />
               <span>Real-time hub availability before booking dispatch</span>
             </li>
-            <li className="flex items-start gap-3">
-              <Truck className="mt-0.5 h-4 w-4 shrink-0 text-white" />
+            <li className="squircle flex items-center gap-3 rounded-[12px] border border-[#EEF0E9] bg-[#F7F7F2]/70 px-3.5 py-2.5">
+              <Truck className="h-4 w-4 shrink-0 text-[#BC1C68]" />
               <span>Standard and Express service options with upfront pricing</span>
             </li>
-            <li className="flex items-start gap-3">
-              <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-white" />
+            <li className="squircle flex items-center gap-3 rounded-[12px] border border-[#EEF0E9] bg-[#F7F7F2]/70 px-3.5 py-2.5">
+              <ShieldCheck className="h-4 w-4 shrink-0 text-[#BC1C68]" />
               <span>Role-protected workflows for customers, delivery agents, and admins</span>
             </li>
           </ul>
         </div>
 
-        <p className="mt-10 border-t border-white/20 pt-6 text-xs font-medium text-white/80">
+        <p className="mt-10 border-t border-[#EEF0E9] pt-5 text-xs font-medium text-[#5C6660]">
           SwiftParcel Operations · Gujarat Regional Network
         </p>
       </aside>

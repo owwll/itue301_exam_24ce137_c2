@@ -38,7 +38,7 @@ function ParcelCard({
 
         <div className="flex flex-wrap items-center gap-1.5">
           {isExpress && (
-            <span className="inline-flex items-center gap-1 rounded-full border border-[#D5A34A]/60 bg-[#FBF5E8] px-2.5 py-0.5 text-[11px] font-bold tracking-wide text-[#8F6518]">
+            <span className="inline-flex items-center gap-1 rounded-full border border-[#BC1C68]/35 bg-[#FDF2F7] px-2.5 py-0.5 text-[11px] font-bold tracking-wide text-[#BC1C68]">
               <Zap className="h-3 w-3" />
               EXPRESS
             </span>
