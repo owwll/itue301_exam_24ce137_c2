@@ -63,15 +63,19 @@ The SwiftParcel API exposes distinct resource URIs (`/api/v1/auth`, `/api/v1/hub
 
 ## Task 5(b): In-Memory Cache Response Time Evidence (`GET /api/v1/hubs`)
 
-> To be populated after Task 5 Postman measurements.
+Measured against live MongoDB Atlas (`PATCH /api/v1/hubs/:id` used to invalidate `hubs:all` between `MISS` samples):
 
 | Request # | `X-Cache: MISS` (ms) | `X-Cache: HIT` (ms) |
 | --- | --- | --- |
-| 1 | _Pending_ | _Pending_ |
-| 2 | _Pending_ | _Pending_ |
-| 3 | _Pending_ | _Pending_ |
-| **Average** | _Pending_ | _Pending_ |
+| 1 | `163.14` | `5.98` |
+| 2 | `84.63` | `3.06` |
+| 3 | `144.10` | `3.09` |
+| **Average** | **`130.62 ms`** | **`4.04 ms`** |
+
+Serving `GET /api/v1/hubs` from `node-cache` cuts average response latency from `130.62 ms` to `4.04 ms` (~32× faster) by avoiding repeated MongoDB Atlas round-trips and database queries on frequently read hub data.
+
+Console log evidence for Task 5(c) is saved in [evidence/task5-console.txt](evidence/task5-console.txt).
 
 ## Task 5(d): Scaling Analysis
 
-> To be populated after Task 5 implementation.
+Running SwiftParcel as 3 backend instances behind a load balancer breaks both `node-cache` and the in-process `EventEmitter`. Because each instance maintains its own local memory, an agent invalidating `hubs:all` on Instance A leaves Instances B and C serving stale hub availability, while an in-process `EventEmitter` drops pending SMS jobs if an instance crashes or restarts and cannot coordinate background work across nodes. To preserve stateless service design, replace `node-cache` with a shared external **Redis** cache (so all 3 instances read and invalidate one central key) and replace `EventEmitter` with a durable distributed message queue such as **RabbitMQ** or **BullMQ** (backed by Redis) so background notifications survive restarts and scale across workers. Externalizing cache and event state keeps every Express instance stateless and safely horizontally scalable.

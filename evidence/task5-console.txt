@@ -1,0 +1,13 @@
+MongoDB connected: ac-54a7twk-shard-00-00.d2xeric.mongodb.net
+SwiftParcel backend listening on port 5000
+[GET] [/api/v1/hubs] [200] [41.08 ms]
+[GET] [/api/v1/hubs] [200] [1.21 ms]
+[GET] [/api/v1/hubs] [200] [0.88 ms]
+[GET] [/api/v1/hubs] [200] [1.15 ms]
+[PATCH] [/api/v1/hubs/6b17c02ec53e9678b08fb8ef] [200] [132.70 ms]
+[GET] [/api/v1/hubs] [200] [82.84 ms]
+[PATCH] [/api/v1/hubs/6b17c02ec53e9678b08fb8ef] [200] [171.29 ms]
+[GET] [/api/v1/hubs] [200] [124.48 ms]
+[NOTIFY] start 2026-12-08T08:41:29.525Z trackingId=SP1796719289313695 destination=Pune email=t5cust_1796719287815@test.com
+[POST] [/api/v1/parcels] [201] [359.10 ms]
+[NOTIFY] done 2026-12-08T08:41:31.535Z trackingId=SP1796719289313695 email=t5cust_1796719287815@test.com

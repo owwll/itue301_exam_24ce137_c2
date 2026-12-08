@@ -57,13 +57,13 @@ Source of truth: **ITUE301 Open-Book Practical Examination — Set A: SwiftParce
 - [x] Map Mongoose `ValidationError` -> `400`, duplicate key `11000` -> `409`, `CastError` -> `400`
 
 ## Task 5: Caching, Event-Driven Asynchronous Processing and Scaling Analysis (4 Marks)
-- [ ] `node-cache` (60s TTL, key `'hubs:all'`) on `GET /api/v1/hubs` with `X-Cache: MISS` / `HIT` header
-- [ ] Cache invalidation (`cache.del('hubs:all')`) in `PATCH /api/v1/hubs/:id`
-- [ ] Record 3 MISS and 3 HIT response times in `README.md` with averages and interpretation
-- [ ] `events/parcelEvents.js`: custom `EventEmitter` subclass exporting a single shared instance
-- [ ] Emit `parcel-booked` (`trackingId`, `destinationCity`, customer `email`) in `POST /api/v1/parcels` without awaiting listener
-- [ ] `listeners/notificationListener.js`: handle `parcel-booked` with 2-second simulated SMS delay, `[NOTIFY] start` / `[NOTIFY] done` with timestamps, and error catching; register once in `server.js`
-- [ ] Complete 3-5 line Scaling Analysis in `README.md` (`node-cache`, `EventEmitter`, stateless design)
+- [x] `node-cache` (60s TTL, key `'hubs:all'`) on `GET /api/v1/hubs` with `X-Cache: MISS` / `HIT` header
+- [x] Cache invalidation (`cache.del('hubs:all')`) in `PATCH /api/v1/hubs/:id`
+- [x] Record 3 MISS and 3 HIT response times in `README.md` with averages and interpretation
+- [x] `events/parcelEvents.js`: custom `EventEmitter` subclass exporting a single shared instance
+- [x] Emit `parcel-booked` (`trackingId`, `destinationCity`, customer `email`) in `POST /api/v1/parcels` without awaiting listener
+- [x] `listeners/notificationListener.js`: handle `parcel-booked` with 2-second simulated SMS delay, `[NOTIFY] start` / `[NOTIFY] done` with timestamps, and error catching; register once in `server.js`
+- [x] Complete 3-5 line Scaling Analysis in `README.md` (`node-cache`, `EventEmitter`, stateless design)
 
 ## Submission & Evidence
 - [ ] Capture all 7 required screenshots in `evidence/`
