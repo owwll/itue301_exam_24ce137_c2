@@ -199,7 +199,7 @@ function AgentPanel() {
   return (
     <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
       <div className="mb-6 flex items-center gap-3">
-        <span className="flex h-10 w-10 items-center justify-center rounded-md bg-[#253D32] text-[#D5A34A]">
+        <span className="squircle flex h-10 w-10 items-center justify-center rounded-[12px] bg-[#1CBC73] text-[#092216]">
           <ShieldCheck className="h-5 w-5" />
         </span>
         <div>
@@ -287,7 +287,7 @@ function AgentPanel() {
                     className="flex items-center justify-between gap-3 py-3 first:pt-0 last:pb-0"
                   >
                     <div className="flex items-start gap-2.5">
-                      <Building2 className="mt-0.5 h-4 w-4 shrink-0 text-[#253D32]" />
+                      <Building2 className="mt-0.5 h-4 w-4 shrink-0 text-[#14965B]" />
                       <div>
                         <p className="text-sm font-medium text-[#1A241F]">{hub.name}</p>
                         <p className="text-xs text-[#5C6660]">

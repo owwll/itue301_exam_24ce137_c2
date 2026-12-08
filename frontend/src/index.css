@@ -9,3 +9,8 @@
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
 }
+
+/* Continuous Apple-like corner smoothing (progressive enhancement in Chromium) */
+.squircle {
+  corner-shape: squircle;
+}

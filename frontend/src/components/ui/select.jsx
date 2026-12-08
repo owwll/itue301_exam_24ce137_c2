@@ -66,15 +66,15 @@ const Select = React.forwardRef(
           disabled={disabled}
           onClick={() => !disabled && setOpen((prev) => !prev)}
           className={cn(
-            'flex h-10 w-full items-center justify-between gap-2 rounded-lg border border-[#D4D8CE] bg-white px-3 py-2 text-left text-sm text-[#1A241F] transition-colors hover:border-[#253D32]/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#253D32] focus-visible:border-[#253D32] disabled:cursor-not-allowed disabled:bg-[#F7F7F2] disabled:opacity-60',
-            open && 'border-[#253D32] ring-2 ring-[#253D32]/20'
+            'squircle flex h-10 w-full items-center justify-between gap-2 rounded-[10px] border border-[#D4D8CE] bg-white px-3 py-2 text-left text-sm text-[#1A241F] transition-colors hover:border-[#1CBC73]/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1CBC73] focus-visible:border-[#1CBC73] disabled:cursor-not-allowed disabled:bg-[#F7F7F2] disabled:opacity-60',
+            open && 'border-[#1CBC73] ring-2 ring-[#1CBC73]/20'
           )}
         >
           <span className="truncate">{selectedOption ? selectedOption.label : 'Select...'}</span>
           <ChevronDown
             className={cn(
               'h-4 w-4 shrink-0 text-[#5C6660] transition-transform duration-150',
-              open && 'rotate-180 text-[#253D32]'
+              open && 'rotate-180 text-[#14965B]'
             )}
           />
         </button>
@@ -82,7 +82,7 @@ const Select = React.forwardRef(
         {open && (
           <ul
             role="listbox"
-            className="absolute left-0 z-50 mt-1.5 max-h-60 w-full min-w-[10rem] overflow-auto rounded-md border border-[#E2E4DC] bg-white p-1 shadow-lg"
+            className="squircle absolute left-0 z-50 mt-1.5 max-h-60 w-full min-w-[10rem] overflow-auto rounded-[12px] border border-[#E2E4DC] bg-white p-1 shadow-lg"
           >
             {options.map((opt) => {
               const isSelected = opt.value === currentValue;
@@ -94,12 +94,12 @@ const Select = React.forwardRef(
                   aria-disabled={opt.disabled}
                   onClick={() => handleSelect(opt)}
                   className={cn(
-                    'flex items-center justify-between gap-2 rounded-sm px-2.5 py-2 text-sm transition-colors',
+                    'squircle flex items-center justify-between gap-2 rounded-[8px] px-2.5 py-2 text-sm transition-colors',
                     opt.disabled
                       ? 'cursor-not-allowed text-[#9BA39D] opacity-70'
                       : isSelected
-                        ? 'cursor-pointer bg-[#253D32] font-medium text-white'
-                        : 'cursor-pointer text-[#1A241F] hover:bg-[#F7F7F2] hover:text-[#253D32]'
+                        ? 'cursor-pointer bg-[#1CBC73] font-semibold text-[#092216]'
+                        : 'cursor-pointer text-[#1A241F] hover:bg-[#F7F7F2] hover:text-[#14965B]'
                   )}
                 >
                   <span className="truncate">{opt.label}</span>

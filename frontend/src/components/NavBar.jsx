@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import {
-  Package,
   PlusCircle,
   ClipboardList,
   ShieldCheck,
@@ -11,6 +10,7 @@ import {
   X
 } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
+import SwiftParcelLogo from '@/components/SwiftParcelLogo';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
@@ -48,13 +48,11 @@ function NavBar() {
         <div className="flex items-center gap-8">
           <Link
             to={homeRoute}
-            className="flex items-center gap-2.5 text-[#253D32] transition-opacity hover:opacity-90"
+            className="flex items-center gap-2.5 text-[#1A241F] transition-opacity hover:opacity-90"
           >
-            <span className="flex h-9 w-9 items-center justify-center rounded-md bg-[#253D32] text-[#D5A34A]">
-              <Package className="h-5 w-5" />
-            </span>
+            <SwiftParcelLogo className="h-9 w-9" />
             <div className="leading-tight">
-              <span className="font-display text-base font-bold tracking-tight text-[#253D32]">
+              <span className="font-display text-base font-bold tracking-tight text-[#1A241F]">
                 SwiftParcel
               </span>
               <span className="block text-[11px] font-medium text-[#5C6660]">
@@ -71,10 +69,10 @@ function NavBar() {
                   key={to}
                   to={to}
                   className={cn(
-                    'inline-flex items-center gap-2 rounded-md px-3 py-2 text-sm font-medium transition-colors',
+                    'squircle inline-flex items-center gap-2 rounded-[10px] px-3 py-2 text-sm font-medium transition-colors',
                     active
-                      ? 'bg-[#253D32] text-white'
-                      : 'text-[#435049] hover:bg-[#F7F7F2] hover:text-[#253D32]'
+                      ? 'bg-[#1CBC73] font-semibold text-[#092216]'
+                      : 'text-[#435049] hover:bg-[#F7F7F2] hover:text-[#14965B]'
                   )}
                 >
                   <Icon className="h-4 w-4" />
@@ -101,7 +99,7 @@ function NavBar() {
         <button
           type="button"
           onClick={() => setMobileOpen((prev) => !prev)}
-          className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-[#E2E4DC] text-[#253D32] md:hidden"
+          className="squircle inline-flex h-9 w-9 items-center justify-center rounded-[10px] border border-[#E2E4DC] text-[#14965B] md:hidden"
           aria-label="Toggle navigation"
         >
           {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -119,9 +117,9 @@ function NavBar() {
                   to={to}
                   onClick={() => setMobileOpen(false)}
                   className={cn(
-                    'flex items-center gap-2 rounded-md px-3 py-2 text-sm font-medium',
+                    'squircle flex items-center gap-2 rounded-[10px] px-3 py-2 text-sm font-medium',
                     active
-                      ? 'bg-[#253D32] text-white'
+                      ? 'bg-[#1CBC73] font-semibold text-[#092216]'
                       : 'text-[#435049] hover:bg-[#F7F7F2]'
                   )}
                 >

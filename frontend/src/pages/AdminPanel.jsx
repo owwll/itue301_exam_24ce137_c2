@@ -169,7 +169,7 @@ function AdminPanel() {
   return (
     <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
       <div className="mb-6 flex items-center gap-3">
-        <span className="flex h-10 w-10 items-center justify-center rounded-md bg-[#253D32] text-[#D5A34A]">
+        <span className="squircle flex h-10 w-10 items-center justify-center rounded-[12px] bg-[#1CBC73] text-[#092216]">
           <LayoutDashboard className="h-5 w-5" />
         </span>
         <div>
@@ -193,7 +193,7 @@ function AdminPanel() {
         <Card className="h-fit lg:col-span-5">
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
-              <Building2 className="h-4 w-4 text-[#253D32]" />
+              <Building2 className="h-4 w-4 text-[#14965B]" />
               Add Dispatch Hub
             </CardTitle>
             <CardDescription>Register a new regional hub in MongoDB Atlas.</CardDescription>
@@ -314,7 +314,7 @@ function AdminPanel() {
         <Card className="lg:col-span-6">
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
-              <Users className="h-4 w-4 text-[#253D32]" />
+              <Users className="h-4 w-4 text-[#14965B]" />
               User Accounts &amp; Roles ({users.length})
             </CardTitle>
             <CardDescription>Assign customer, agent, or admin access.</CardDescription>
@@ -357,7 +357,7 @@ function AdminPanel() {
         <Card className="lg:col-span-6">
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
-              <Package className="h-4 w-4 text-[#253D32]" />
+              <Package className="h-4 w-4 text-[#14965B]" />
               All Shipments ({parcels.length})
             </CardTitle>
             <CardDescription>Read-only overview across all customers.</CardDescription>

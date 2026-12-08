@@ -13,7 +13,7 @@ const AdminPanel = lazy(() => import('@/pages/AdminPanel'));
 
 function RouteLoadingFallback({ label }) {
   return (
-    <div className="mx-auto flex max-w-5xl items-center justify-center px-4 py-16 text-sm font-medium text-[#253D32]">
+    <div className="mx-auto flex max-w-5xl items-center justify-center px-4 py-16 text-sm font-medium text-[#14965B]">
       {label}
     </div>
   );

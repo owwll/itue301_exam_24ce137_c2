@@ -1,9 +1,10 @@
 import { useState } from 'react';
 import { Navigate, useNavigate } from 'react-router-dom';
-import { Package, Eye, EyeOff, Loader2, ShieldCheck, Truck, MapPin, AlertCircle } from 'lucide-react';
+import { Eye, EyeOff, Loader2, ShieldCheck, Truck, MapPin, AlertCircle } from 'lucide-react';
 import { toast } from 'sonner';
 import { useAuth } from '@/context/AuthContext';
 import { loginUser, registerUser } from '@/services/api';
+import SwiftParcelLogo from '@/components/SwiftParcelLogo';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -117,45 +118,45 @@ function LoginPage() {
 
   return (
     <div className="min-h-screen bg-[#F7F7F2] lg:grid lg:grid-cols-12">
-      <aside className="flex flex-col justify-between bg-[#253D32] px-6 py-10 text-white lg:col-span-5 lg:px-12 lg:py-14">
+      <aside className="flex flex-col justify-between bg-[#1CBC73] px-6 py-10 text-[#092216] lg:col-span-5 lg:px-12 lg:py-14">
         <div>
           <div className="flex items-center gap-3">
-            <span className="flex h-10 w-10 items-center justify-center rounded-md bg-[#D5A34A] text-[#1A241F]">
-              <Package className="h-5 w-5" />
-            </span>
+            <div className="squircle rounded-[12px] border border-[#092216]/15 bg-white p-0.5 shadow-sm">
+              <SwiftParcelLogo className="h-9 w-9" />
+            </div>
             <div>
-              <span className="font-display text-xl font-bold tracking-tight">SwiftParcel</span>
-              <span className="block text-xs text-white/75">Regional Courier Platform</span>
+              <span className="font-display text-xl font-bold tracking-tight text-[#092216]">SwiftParcel</span>
+              <span className="block text-xs font-medium text-[#092216]/80">Regional Courier Platform</span>
             </div>
           </div>
 
           <div className="mt-12 max-w-md">
-            <h1 className="font-display text-2xl font-semibold leading-snug text-white sm:text-3xl">
+            <h1 className="font-display text-2xl font-bold leading-snug text-[#092216] sm:text-3xl">
               Reliable parcel booking and live dispatch tracking.
             </h1>
-            <p className="mt-3 text-sm leading-relaxed text-white/80">
+            <p className="mt-3 text-sm leading-relaxed text-[#092216]/85">
               Book shipments from operational regional hubs, calculate transparent charges upfront,
               and follow every stage from pickup to delivery.
             </p>
           </div>
 
-          <ul className="mt-10 space-y-4 text-sm text-white/90">
+          <ul className="mt-10 space-y-4 text-sm font-medium text-[#092216]">
             <li className="flex items-start gap-3">
-              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#D5A34A]" />
+              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#092216]" />
               <span>Real-time hub availability before booking dispatch</span>
             </li>
             <li className="flex items-start gap-3">
-              <Truck className="mt-0.5 h-4 w-4 shrink-0 text-[#D5A34A]" />
+              <Truck className="mt-0.5 h-4 w-4 shrink-0 text-[#092216]" />
               <span>Standard and Express service options with upfront pricing</span>
             </li>
             <li className="flex items-start gap-3">
-              <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#D5A34A]" />
+              <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#092216]" />
               <span>Role-protected workflows for customers, delivery agents, and admins</span>
             </li>
           </ul>
         </div>
 
-        <p className="mt-10 border-t border-white/15 pt-6 text-xs text-white/65">
+        <p className="mt-10 border-t border-[#092216]/15 pt-6 text-xs font-medium text-[#092216]/75">
           SwiftParcel Operations · Gujarat Regional Network
         </p>
       </aside>
@@ -163,13 +164,13 @@ function LoginPage() {
       <main className="flex items-center justify-center px-4 py-10 sm:px-8 lg:col-span-7">
         <Card className="w-full max-w-md border-[#E2E4DC] bg-white shadow-sm">
           <CardHeader className="space-y-2 pb-4">
-            <div className="grid grid-cols-2 rounded-md bg-[#F7F7F2] p-1">
+            <div className="squircle grid grid-cols-2 rounded-[10px] bg-[#F7F7F2] p-1">
               <button
                 type="button"
                 onClick={() => switchMode('login')}
-                className={`rounded-sm py-2 text-sm font-medium transition-colors ${
+                className={`squircle rounded-[8px] py-2 text-sm font-medium transition-colors ${
                   mode === 'login'
-                    ? 'bg-white text-[#253D32] shadow-sm'
+                    ? 'bg-white text-[#14965B] shadow-sm'
                     : 'text-[#5C6660] hover:text-[#1A241F]'
                 }`}
               >
@@ -178,9 +179,9 @@ function LoginPage() {
               <button
                 type="button"
                 onClick={() => switchMode('register')}
-                className={`rounded-sm py-2 text-sm font-medium transition-colors ${
+                className={`squircle rounded-[8px] py-2 text-sm font-medium transition-colors ${
                   mode === 'register'
-                    ? 'bg-white text-[#253D32] shadow-sm'
+                    ? 'bg-white text-[#14965B] shadow-sm'
                     : 'text-[#5C6660] hover:text-[#1A241F]'
                 }`}
               >
@@ -251,7 +252,7 @@ function LoginPage() {
                 <div className="space-y-1.5">
                   <Label htmlFor="phone">Phone Number</Label>
                   <div className="flex items-stretch">
-                    <span className="inline-flex items-center rounded-l-lg border border-r-0 border-[#D4D8CE] bg-[#F7F7F2] px-3 text-sm font-medium text-[#253D32] select-none">
+                    <span className="squircle inline-flex items-center rounded-l-[10px] border border-r-0 border-[#D4D8CE] bg-[#F7F7F2] px-3 text-sm font-medium text-[#14965B] select-none">
                       +91
                     </span>
                     <Input

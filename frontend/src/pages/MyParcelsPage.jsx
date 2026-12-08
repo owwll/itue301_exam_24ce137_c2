@@ -105,7 +105,7 @@ function MyParcelsPage() {
 
           <Link
             to="/book"
-            className="inline-flex h-10 items-center gap-2 rounded-md bg-[#253D32] px-4 text-sm font-medium text-white shadow-sm hover:bg-[#1B2E25]"
+            className="squircle inline-flex h-10 items-center gap-2 rounded-[10px] bg-[#1CBC73] px-4 text-sm font-semibold text-[#092216] shadow-sm hover:bg-[#169E60]"
           >
             <PlusCircle className="h-4 w-4" />
             Book Parcel
@@ -140,7 +140,7 @@ function MyParcelsPage() {
       )}
 
       {!loading && !error && filteredParcels.length === 0 && (
-        <div className="rounded-lg border border-dashed border-[#D4D8CE] bg-white px-6 py-12 text-center">
+        <div className="squircle rounded-[27px] border border-dashed border-[#D4D8CE] bg-white px-6 py-12 text-center">
           <Package className="mx-auto h-10 w-10 text-[#5C6660]" />
           <h2 className="mt-3 font-display text-base font-semibold text-[#1A241F]">
             {parcels.length === 0 ? 'No parcels booked yet' : `No ${statusFilter} parcels`}

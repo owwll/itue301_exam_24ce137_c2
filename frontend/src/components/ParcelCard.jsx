@@ -55,7 +55,7 @@ function ParcelCard({
 
         <div className="mt-4 grid grid-cols-2 gap-3 border-t border-[#EEF0E9] pt-4 text-sm">
           <div className="flex items-start gap-2">
-            <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#253D32]" />
+            <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#14965B]" />
             <div>
               <p className="text-xs text-[#5C6660]">Destination</p>
               <p className="font-medium text-[#1A241F]">{destinationCity}</p>
@@ -63,7 +63,7 @@ function ParcelCard({
           </div>
 
           <div className="flex items-start gap-2">
-            <Scale className="mt-0.5 h-4 w-4 shrink-0 text-[#253D32]" />
+            <Scale className="mt-0.5 h-4 w-4 shrink-0 text-[#14965B]" />
             <div>
               <p className="text-xs text-[#5C6660]">Weight</p>
               <p className="font-medium text-[#1A241F]">{weightKg} kg</p>
@@ -76,10 +76,10 @@ function ParcelCard({
           </div>
 
           <div className="flex items-start gap-1.5">
-            <IndianRupee className="mt-0.5 h-4 w-4 shrink-0 text-[#253D32]" />
+            <IndianRupee className="mt-0.5 h-4 w-4 shrink-0 text-[#14965B]" />
             <div>
               <p className="text-xs text-[#5C6660]">Charge</p>
-              <p className="font-semibold text-[#253D32]">₹{charge}</p>
+              <p className="font-semibold text-[#14965B]">₹{charge}</p>
             </div>
           </div>
         </div>
