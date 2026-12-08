@@ -190,7 +190,7 @@ function AdminPanel() {
       )}
 
       <div className="grid gap-6 lg:grid-cols-12">
-        <Card className="lg:col-span-5">
+        <Card className="h-fit lg:col-span-5">
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <Building2 className="h-4 w-4 text-[#253D32]" />
@@ -267,7 +267,7 @@ function AdminPanel() {
           </CardContent>
         </Card>
 
-        <Card className="lg:col-span-7">
+        <Card className="h-fit lg:col-span-7">
           <CardHeader>
             <CardTitle>Regional Hubs ({hubs.length})</CardTitle>
             <CardDescription>Enable or pause regional dispatch hubs.</CardDescription>

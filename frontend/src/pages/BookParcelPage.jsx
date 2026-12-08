@@ -281,11 +281,11 @@ function BookParcelPage() {
         </Card>
 
         <Card className="h-fit border-[#253D32]/20 bg-white lg:col-span-5">
-          <CardHeader className="border-b border-[#EEF0E9] pb-3">
+          <CardHeader>
             <CardTitle>Live Booking Summary</CardTitle>
             <CardDescription>Tariff: ₹50 base + ₹20/kg (×1.5 for Express)</CardDescription>
           </CardHeader>
-          <CardContent className="space-y-2.5 pt-3 text-sm">
+          <CardContent className="space-y-2.5 text-sm">
             <div className="flex justify-between">
               <span className="text-[#5C6660]">Origin Hub</span>
               <span className="font-medium text-[#1A241F]">

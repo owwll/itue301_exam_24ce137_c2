@@ -213,7 +213,7 @@ function AgentPanel() {
       </div>
 
       <div className="grid gap-6 lg:grid-cols-12">
-        <Card className="lg:col-span-5">
+        <Card className="h-fit lg:col-span-5">
           <CardHeader>
             <CardTitle>Quick Status Update</CardTitle>
             <CardDescription>
@@ -263,7 +263,7 @@ function AgentPanel() {
           </CardContent>
         </Card>
 
-        <Card className="lg:col-span-7">
+        <Card className="h-fit lg:col-span-7">
           <CardHeader>
             <CardTitle>Regional Hub Operations</CardTitle>
             <CardDescription>
