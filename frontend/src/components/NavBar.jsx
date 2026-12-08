@@ -1,6 +1,15 @@
 import { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { Package, PlusCircle, ClipboardList, ShieldCheck, LogOut, Menu, X } from 'lucide-react';
+import {
+  Package,
+  PlusCircle,
+  ClipboardList,
+  ShieldCheck,
+  LayoutDashboard,
+  LogOut,
+  Menu,
+  X
+} from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -14,14 +23,18 @@ function NavBar() {
 
   if (!token) return null;
 
-  const navItems = [
-    { to: '/book', label: 'Book Parcel', icon: PlusCircle },
-    { to: '/my-parcels', label: 'My Parcels', icon: ClipboardList }
-  ];
+  const homeRoute =
+    role === 'agent' ? '/agent' : role === 'admin' ? '/admin' : '/my-parcels';
 
-  if (role === 'agent') {
-    navItems.push({ to: '/agent', label: 'Agent Panel', icon: ShieldCheck });
-  }
+  const navItems =
+    role === 'agent'
+      ? [{ to: '/agent', label: 'Agent Panel', icon: ShieldCheck }]
+      : role === 'admin'
+        ? [{ to: '/admin', label: 'Admin Panel', icon: LayoutDashboard }]
+        : [
+            { to: '/book', label: 'Book Parcel', icon: PlusCircle },
+            { to: '/my-parcels', label: 'My Parcels', icon: ClipboardList }
+          ];
 
   const handleLogout = () => {
     logout();
@@ -34,7 +47,7 @@ function NavBar() {
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
         <div className="flex items-center gap-8">
           <Link
-            to="/my-parcels"
+            to={homeRoute}
             className="flex items-center gap-2.5 text-[#253D32] transition-opacity hover:opacity-90"
           >
             <span className="flex h-9 w-9 items-center justify-center rounded-md bg-[#253D32] text-[#D5A34A]">
@@ -76,7 +89,7 @@ function NavBar() {
           <div className="text-right">
             <p className="text-sm font-medium text-[#1A241F]">{customer?.name || 'User'}</p>
           </div>
-          <Badge variant={role === 'agent' ? 'amber' : 'outline'} className="capitalize">
+          <Badge variant={role === 'customer' ? 'outline' : 'amber'} className="capitalize">
             {role}
           </Badge>
           <Button variant="outline" size="sm" onClick={handleLogout}>
@@ -121,7 +134,7 @@ function NavBar() {
           <div className="mt-3 flex items-center justify-between border-t border-[#E2E4DC] pt-3">
             <div className="flex items-center gap-2">
               <span className="text-sm font-medium text-[#1A241F]">{customer?.name || 'User'}</span>
-              <Badge variant={role === 'agent' ? 'amber' : 'outline'} className="capitalize">
+              <Badge variant={role === 'customer' ? 'outline' : 'amber'} className="capitalize">
                 {role}
               </Badge>
             </div>

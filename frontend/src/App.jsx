@@ -9,11 +9,12 @@ import BookParcelPage from '@/pages/BookParcelPage';
 import MyParcelsPage from '@/pages/MyParcelsPage';
 
 const AgentPanel = lazy(() => import('@/pages/AgentPanel'));
+const AdminPanel = lazy(() => import('@/pages/AdminPanel'));
 
-function AgentLoadingFallback() {
+function RouteLoadingFallback({ label }) {
   return (
     <div className="mx-auto flex max-w-5xl items-center justify-center px-4 py-16 text-sm font-medium text-[#253D32]">
-      Loading agent tools…
+      {label}
     </div>
   );
 }
@@ -29,7 +30,7 @@ function App() {
             <Route
               path="/book"
               element={
-                <ProtectedRoute>
+                <ProtectedRoute requiredRole="customer">
                   <BookParcelPage />
                 </ProtectedRoute>
               }
@@ -37,7 +38,7 @@ function App() {
             <Route
               path="/my-parcels"
               element={
-                <ProtectedRoute>
+                <ProtectedRoute requiredRole="customer">
                   <MyParcelsPage />
                 </ProtectedRoute>
               }
@@ -46,8 +47,18 @@ function App() {
               path="/agent"
               element={
                 <ProtectedRoute requiredRole="agent">
-                  <Suspense fallback={<AgentLoadingFallback />}>
+                  <Suspense fallback={<RouteLoadingFallback label="Loading agent tools…" />}>
                     <AgentPanel />
+                  </Suspense>
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/admin"
+              element={
+                <ProtectedRoute requiredRole="admin">
+                  <Suspense fallback={<RouteLoadingFallback label="Loading admin console…" />}>
+                    <AdminPanel />
                   </Suspense>
                 </ProtectedRoute>
               }

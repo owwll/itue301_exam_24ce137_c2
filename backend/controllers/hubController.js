@@ -25,6 +25,26 @@ const getHubs = async (req, res, next) => {
   }
 };
 
+const createHub = async (req, res, next) => {
+  try {
+    const { name, city, pincode, isOperational } = req.body || {};
+    const hub = await Hub.create({
+      name,
+      city,
+      pincode,
+      isOperational: isOperational !== undefined ? Boolean(isOperational) : true
+    });
+    cache.del(HUBS_CACHE_KEY);
+
+    return res.status(201).json({
+      success: true,
+      hub
+    });
+  } catch (err) {
+    return next(err);
+  }
+};
+
 const toggleHubOperational = async (req, res, next) => {
   try {
     const hub = await Hub.findById(req.params.id);
@@ -48,4 +68,4 @@ const toggleHubOperational = async (req, res, next) => {
   }
 };
 
-module.exports = { getHubs, toggleHubOperational };
+module.exports = { getHubs, createHub, toggleHubOperational };

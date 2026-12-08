@@ -70,6 +70,22 @@ const bookParcel = async (req, res, next) => {
   }
 };
 
+const getAllParcels = async (req, res, next) => {
+  try {
+    const parcels = await Parcel.find()
+      .sort({ createdAt: -1 })
+      .populate('originHubId', 'name city')
+      .populate('customerId', 'name email');
+
+    return res.status(200).json({
+      success: true,
+      parcels
+    });
+  } catch (err) {
+    return next(err);
+  }
+};
+
 const getMyParcels = async (req, res, next) => {
   try {
     const parcels = await Parcel.find({ customerId: req.user.id })
@@ -181,6 +197,7 @@ const updateParcelStatus = async (req, res, next) => {
 
 module.exports = {
   bookParcel,
+  getAllParcels,
   getMyParcels,
   cancelParcel,
   updateParcelStatus

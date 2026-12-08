@@ -24,7 +24,8 @@ function LoginPage() {
   const [error, setError] = useState('');
 
   if (token) {
-    return <Navigate to={role === 'agent' ? '/agent' : '/my-parcels'} replace />;
+    const target = role === 'agent' ? '/agent' : role === 'admin' ? '/admin' : '/my-parcels';
+    return <Navigate to={target} replace />;
   }
 
   const switchMode = (nextMode) => {
@@ -63,7 +64,13 @@ function LoginPage() {
         const data = await loginUser({ email: trimmedEmail, password });
         login(data.customer, data.token);
         toast.success(`Signed in as ${data.customer.name}`);
-        navigate(data.customer.role === 'agent' ? '/agent' : '/my-parcels');
+        const target =
+          data.customer.role === 'agent'
+            ? '/agent'
+            : data.customer.role === 'admin'
+              ? '/admin'
+              : '/my-parcels';
+        navigate(target);
       }
     } catch (err) {
       setError(err.message || 'Authentication failed. Please try again.');

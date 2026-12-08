@@ -41,12 +41,20 @@ export function fetchHubs() {
   return apiRequest('/hubs');
 }
 
+export function createHub(payload, token) {
+  return apiRequest('/hubs', { method: 'POST', body: payload, token });
+}
+
 export function toggleHubOperational(hubId, token) {
   return apiRequest(`/hubs/${encodeURIComponent(hubId)}`, { method: 'PATCH', token });
 }
 
 export function bookParcel(payload, token) {
   return apiRequest('/parcels', { method: 'POST', body: payload, token });
+}
+
+export function fetchAllParcels(token) {
+  return apiRequest('/parcels', { token });
 }
 
 export function fetchMyParcels(token) {
@@ -64,6 +72,18 @@ export function advanceParcelStatus(idOrTrackingId, token, status) {
   return apiRequest(`/parcels/${encodeURIComponent(idOrTrackingId)}/status`, {
     method: 'PATCH',
     body: status ? { status } : undefined,
+    token
+  });
+}
+
+export function fetchUsers(token) {
+  return apiRequest('/auth/users', { token });
+}
+
+export function updateUserRole(userId, role, token) {
+  return apiRequest(`/auth/users/${encodeURIComponent(userId)}/role`, {
+    method: 'PATCH',
+    body: { role },
     token
   });
 }
