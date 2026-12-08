@@ -13,24 +13,24 @@ Source of truth: **ITUE301 Open-Book Practical Examination — Set A: SwiftParce
 ---
 
 ## Task 1: React Component Architecture, Routing and State (4 Marks)
-- [ ] Implement `AuthContext` (`customer`, `token`, `role`, `login()`, `logout()`)
-- [ ] Implement `ProtectedRoute` (redirect to `/` if no token; role check for `/agent` -> `/my-parcels`)
-- [ ] Implement `NavBar` using React Router `Link` (no full-page reload)
-- [ ] Implement `ParcelCard` (presentational: props `trackingId`, `destinationCity`, `weightKg`, `serviceType`, `status`, `charge`, `onCancel`; status colour-map pill badge; `EXPRESS` tag when `serviceType === 'express'`; `Cancel` button only when `status === 'booked'`)
-- [ ] Implement `LoginPage` (`/`)
-- [ ] Implement `BookParcelPage` (`/book`, protected) with controlled inputs (`originHubId`, `destinationCity`, `weightKg`, `serviceType`) and render-derived live `Estimated charge: ₹___` (`50 + 20 * weightKg`, `× 1.5` for express, rounded to nearest rupee)
-- [ ] Implement `MyParcelsPage` (`/my-parcels`, protected)
-- [ ] Implement `AgentPanel` (`/agent`, lazy-loaded, role `agent` required)
+- [x] Implement `AuthContext` (`customer`, `token`, `role`, `login()`, `logout()`)
+- [x] Implement `ProtectedRoute` (redirect to `/` if no token; role check for `/agent` -> `/my-parcels`)
+- [x] Implement `NavBar` using React Router `Link` (no full-page reload)
+- [x] Implement `ParcelCard` (presentational: props `trackingId`, `destinationCity`, `weightKg`, `serviceType`, `status`, `charge`, `onCancel`; status colour-map pill badge; `EXPRESS` tag when `serviceType === 'express'`; `Cancel` button only when `status === 'booked'`)
+- [x] Implement `LoginPage` (`/`)
+- [x] Implement `BookParcelPage` (`/book`, protected) with controlled inputs (`originHubId`, `destinationCity`, `weightKg`, `serviceType`) and render-derived live `Estimated charge: ₹___` (`50 + 20 * weightKg`, `× 1.5` for express, rounded to nearest rupee)
+- [x] Implement `MyParcelsPage` (`/my-parcels`, protected)
+- [x] Implement `AgentPanel` (`/agent`, currently normal import for baseline bundle measurement; `React.lazy` in next phase)
 
 ## Task 2: API Consumption, Lazy Loading and Measured Performance (4 Marks)
-- [ ] Configure API client in `frontend/src/services/` using `VITE_API_URL`
-- [ ] `MyParcelsPage`: fetch `GET /api/v1/parcels/my` inside `useEffect()` with `Authorization: Bearer <token>`, maintain `parcels`, `loading`, `error` states (`finally` resets `loading`)
-- [ ] Handle loading indicator, `"Unable to load your parcels. Please try again."` error state, and `401` -> `logout()` + redirect to `/`
-- [ ] Client-side status filter dropdown (`All | booked | in-transit | out-for-delivery | delivered | cancelled`) derived at render time
-- [ ] Wire `onCancel` to `PATCH /api/v1/parcels/:id/cancel` and update parcel in state from response
-- [ ] Wire `BookParcelPage` form to `POST /api/v1/parcels` and display server-returned `trackingId`
+- [x] Configure API client in `frontend/src/services/` using `VITE_API_URL`
+- [x] `MyParcelsPage`: fetch `GET /api/v1/parcels/my` inside `useEffect()` with `Authorization: Bearer <token>`, maintain `parcels`, `loading`, `error` states (`finally` resets `loading`)
+- [x] Handle loading indicator, `"Unable to load your parcels. Please try again."` error state, and `401` -> `logout()` + redirect to `/`
+- [x] Client-side status filter dropdown (`All | booked | in-transit | out-for-delivery | delivered | cancelled`) derived at render time
+- [x] Wire `onCancel` to `PATCH /api/v1/parcels/:id/cancel` and update parcel in state from response
+- [x] Wire `BookParcelPage` form to `POST /api/v1/parcels` and display server-returned `trackingId`
 - [ ] Lazy-load `AgentPanel` with `React.lazy` + `Suspense` and meaningful fallback; redirect non-`agent` users to `/my-parcels`
-- [ ] Record before/after `npm run build` main JS bundle sizes in `README.md` and capture screenshots in `evidence/`
+- [ ] Record after `React.lazy` `npm run build` main JS bundle size in `README.md` (`Before React.lazy` recorded: `264.50 kB`) and capture screenshots in `evidence/`
 
 ## Task 3: Express REST API, Middleware Pipeline and JWT Authentication (4 Marks)
 - [x] `middleware/requestLogger.js`: global `[METHOD] [PATH] [STATUS] [RESPONSE-TIME ms]` using `res.on('finish')`

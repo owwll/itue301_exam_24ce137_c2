@@ -50,7 +50,7 @@ npm run dev
 
 | Build Variant | Main JS Bundle Size | AgentPanel Chunk Size |
 | --- | --- | --- |
-| Before `React.lazy` | _Pending_ | N/A |
+| Before `React.lazy` | `264.50 kB` (`gzip: 81.12 kB`) | N/A (bundled in main chunk) |
 | After `React.lazy` | _Pending_ | _Pending_ |
 
 ## Task 3: Richardson Maturity Model Analysis
