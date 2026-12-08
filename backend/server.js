@@ -36,7 +36,7 @@ app.use(errorHandler);
 const startServer = async () => {
   try {
     await connectDB();
-    app.listen(PORT, () => {
+    app.listen(PORT, '0.0.0.0', () => {
       console.log(`SwiftParcel backend listening on port ${PORT}`);
     });
   } catch (err) {
