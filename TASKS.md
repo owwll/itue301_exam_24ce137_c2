@@ -1,0 +1,71 @@
+# SwiftParcel — Set A Task Checklist
+
+Source of truth: **ITUE301 Open-Book Practical Examination — Set A: SwiftParcel Courier Booking & Tracking System**
+
+## Phase 0: Project Initialization & Scaffolding
+- [x] Create required folder structure (`frontend/`, `backend/`, `evidence/`)
+- [x] Configure `.gitignore` (exclude `node_modules`, `dist`, real `.env*`, allow `.env.example`)
+- [x] Create `backend/.env.example` and `frontend/.env.example`
+- [x] Initialize `backend/package.json` and `backend/server.js` (`npm start` & `node server.js`, port 5000)
+- [x] Initialize `frontend/package.json` with Vite, React, React Router DOM, Tailwind CSS, Lucide React, and UI utilities (port 5173)
+- [x] Create `TASKS.md` and initial `README.md`
+
+---
+
+## Task 1: React Component Architecture, Routing and State (4 Marks)
+- [ ] Implement `AuthContext` (`customer`, `token`, `role`, `login()`, `logout()`)
+- [ ] Implement `ProtectedRoute` (redirect to `/` if no token; role check for `/agent` -> `/my-parcels`)
+- [ ] Implement `NavBar` using React Router `Link` (no full-page reload)
+- [ ] Implement `ParcelCard` (presentational: props `trackingId`, `destinationCity`, `weightKg`, `serviceType`, `status`, `charge`, `onCancel`; status colour-map pill badge; `EXPRESS` tag when `serviceType === 'express'`; `Cancel` button only when `status === 'booked'`)
+- [ ] Implement `LoginPage` (`/`)
+- [ ] Implement `BookParcelPage` (`/book`, protected) with controlled inputs (`originHubId`, `destinationCity`, `weightKg`, `serviceType`) and render-derived live `Estimated charge: ₹___` (`50 + 20 * weightKg`, `× 1.5` for express, rounded to nearest rupee)
+- [ ] Implement `MyParcelsPage` (`/my-parcels`, protected)
+- [ ] Implement `AgentPanel` (`/agent`, lazy-loaded, role `agent` required)
+
+## Task 2: API Consumption, Lazy Loading and Measured Performance (4 Marks)
+- [ ] Configure API client in `frontend/src/services/` using `VITE_API_URL`
+- [ ] `MyParcelsPage`: fetch `GET /api/v1/parcels/my` inside `useEffect()` with `Authorization: Bearer <token>`, maintain `parcels`, `loading`, `error` states (`finally` resets `loading`)
+- [ ] Handle loading indicator, `"Unable to load your parcels. Please try again."` error state, and `401` -> `logout()` + redirect to `/`
+- [ ] Client-side status filter dropdown (`All | booked | in-transit | out-for-delivery | delivered | cancelled`) derived at render time
+- [ ] Wire `onCancel` to `PATCH /api/v1/parcels/:id/cancel` and update parcel in state from response
+- [ ] Wire `BookParcelPage` form to `POST /api/v1/parcels` and display server-returned `trackingId`
+- [ ] Lazy-load `AgentPanel` with `React.lazy` + `Suspense` and meaningful fallback; redirect non-`agent` users to `/my-parcels`
+- [ ] Record before/after `npm run build` main JS bundle sizes in `README.md` and capture screenshots in `evidence/`
+
+## Task 3: Express REST API, Middleware Pipeline and JWT Authentication (4 Marks)
+- [ ] `middleware/requestLogger.js`: global `[METHOD] [PATH] [STATUS] [RESPONSE-TIME ms]` using `res.on('finish')`
+- [ ] `middleware/authGuard.js`: verify Bearer JWT, attach `req.user = { id, role }`, return `401` on missing/invalid/expired token
+- [ ] `middleware/authorize.js`: `authorize(...roles)` returns `403` if `req.user.role` is not allowed
+- [ ] `middleware/validateParcel.js`: validate `destinationCity` (non-empty), `weightKg` (number), `serviceType` (allowed) -> `400` before DB call
+- [ ] `404` handler for unknown routes and global error handler returning `{ success: false, message }` with no stack trace
+- [ ] `POST /api/v1/auth/register` (Public, bcrypt hash, role always `customer`, never return password hash)
+- [ ] `POST /api/v1/auth/login` (Public, verify password, issue JWT `{ id, role }` with `1h` expiry)
+- [ ] `GET /api/v1/hubs` (Public) & `PATCH /api/v1/hubs/:id` (Agent)
+- [ ] `POST /api/v1/parcels` (Customer), `GET /api/v1/parcels/my` (Customer), `PATCH /api/v1/parcels/:id/cancel` (Owner only, `403` otherwise), `PATCH /api/v1/parcels/:id/status` (Agent)
+- [ ] Document Richardson Maturity Model level and 2-line justification in `README.md`
+
+## Task 4: MongoDB + Mongoose Schema Design, Validation and Business Rules (4 Marks)
+- [ ] Connect to MongoDB Atlas with Mongoose using `MONGO_URI` from `.env`
+- [ ] `models/Customer.js` (`timestamps: true`): `name`, `email` (unique, lowercase), `password` (`select: false`), `phone`, `role` (`customer | agent | admin`, default `'customer'`)
+- [ ] `models/Hub.js` (`timestamps: true`): `name`, `city`, `pincode` (6-digit regex), `isOperational` (Boolean, default `true`)
+- [ ] `models/Parcel.js` (`timestamps: true`): `trackingId` (unique), `customerId`, `originHubId`, `destinationCity`, `weightKg` (min 0.1, max 30), `serviceType`, `charge` (min 0), `status` (default `'booked'`), plus compound index `{ customerId: 1, createdAt: -1 }`
+- [ ] Seed script (`backend/scripts/`) for at least 3 hubs (one with `isOperational: false`) and agent/test accounts
+- [ ] `POST /api/v1/parcels`: validate operational origin hub (`400` otherwise), compute `charge` on server, generate unique `trackingId` (`SP...`), return `201`
+- [ ] `PATCH /api/v1/parcels/:id/cancel`: only allowed when `status === 'booked'` (`400` otherwise)
+- [ ] `PATCH /api/v1/parcels/:id/status`: forward-only transitions `booked -> in-transit -> out-for-delivery -> delivered` (`400` otherwise)
+- [ ] `GET /api/v1/parcels/my`: filter by `req.user.id`, sort newest first, `.populate('originHubId', 'name city')`
+- [ ] Map Mongoose `ValidationError` -> `400`, duplicate key `11000` -> `409`, `CastError` -> `400`
+
+## Task 5: Caching, Event-Driven Asynchronous Processing and Scaling Analysis (4 Marks)
+- [ ] `node-cache` (60s TTL, key `'hubs:all'`) on `GET /api/v1/hubs` with `X-Cache: MISS` / `HIT` header
+- [ ] Cache invalidation (`cache.del('hubs:all')`) in `PATCH /api/v1/hubs/:id`
+- [ ] Record 3 MISS and 3 HIT response times in `README.md` with averages and interpretation
+- [ ] `events/parcelEvents.js`: custom `EventEmitter` subclass exporting a single shared instance
+- [ ] Emit `parcel-booked` (`trackingId`, `destinationCity`, customer `email`) in `POST /api/v1/parcels` without awaiting listener
+- [ ] `listeners/notificationListener.js`: handle `parcel-booked` with 2-second simulated SMS delay, `[NOTIFY] start` / `[NOTIFY] done` with timestamps, and error catching; register once in `server.js`
+- [ ] Complete 3-5 line Scaling Analysis in `README.md` (`node-cache`, `EventEmitter`, stateless design)
+
+## Submission & Evidence
+- [ ] Capture all 7 required screenshots in `evidence/`
+- [ ] Compile `[RollNo]_SetA_Report.pdf`
+- [ ] Verify public GitHub repository (`itue301-exam-24ce137-c2`) and final commit SHA

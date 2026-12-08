@@ -1,0 +1,14 @@
+{
+  "name": "itue301-exam-24ce137-c2",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SwiftParcel Courier Booking & Tracking System (ITUE301 Set A)",
+  "scripts": {
+    "install:backend": "npm --prefix backend install",
+    "install:frontend": "npm --prefix frontend install",
+    "install:all": "npm --prefix backend install && npm --prefix frontend install",
+    "start:backend": "npm --prefix backend start",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "build:frontend": "npm --prefix frontend run build"
+  }
+}
