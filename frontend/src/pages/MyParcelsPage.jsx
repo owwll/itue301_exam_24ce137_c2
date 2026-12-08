@@ -105,7 +105,7 @@ function MyParcelsPage() {
 
           <Link
             to="/book"
-            className="squircle inline-flex h-10 items-center gap-2 rounded-[10px] bg-[#1CBC73] px-4 text-sm font-semibold text-[#092216] shadow-sm hover:bg-[#169E60]"
+            className="squircle inline-flex h-10 items-center gap-2 rounded-[10px] bg-[#BC1C68] px-4 text-sm font-semibold text-white shadow-sm hover:bg-[#9D1656]"
           >
             <PlusCircle className="h-4 w-4" />
             Book Parcel

@@ -71,8 +71,8 @@ function NavBar() {
                   className={cn(
                     'squircle inline-flex items-center gap-2 rounded-[10px] px-3 py-2 text-sm font-medium transition-colors',
                     active
-                      ? 'bg-[#1CBC73] font-semibold text-[#092216]'
-                      : 'text-[#435049] hover:bg-[#F7F7F2] hover:text-[#14965B]'
+                      ? 'bg-[#BC1C68] font-semibold text-white'
+                      : 'text-[#435049] hover:bg-[#F7F7F2] hover:text-[#BC1C68]'
                   )}
                 >
                   <Icon className="h-4 w-4" />
@@ -99,7 +99,7 @@ function NavBar() {
         <button
           type="button"
           onClick={() => setMobileOpen((prev) => !prev)}
-          className="squircle inline-flex h-9 w-9 items-center justify-center rounded-[10px] border border-[#E2E4DC] text-[#14965B] md:hidden"
+          className="squircle inline-flex h-9 w-9 items-center justify-center rounded-[10px] border border-[#E2E4DC] text-[#BC1C68] md:hidden"
           aria-label="Toggle navigation"
         >
           {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -119,7 +119,7 @@ function NavBar() {
                   className={cn(
                     'squircle flex items-center gap-2 rounded-[10px] px-3 py-2 text-sm font-medium',
                     active
-                      ? 'bg-[#1CBC73] font-semibold text-[#092216]'
+                      ? 'bg-[#BC1C68] font-semibold text-white'
                       : 'text-[#435049] hover:bg-[#F7F7F2]'
                   )}
                 >

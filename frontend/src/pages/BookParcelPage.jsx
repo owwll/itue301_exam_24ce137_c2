@@ -139,19 +139,19 @@ function BookParcelPage() {
 
       {bookedParcel && (
         <Alert variant="success" className="squircle mb-6 rounded-[18px]">
-          <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#14965B]" />
+          <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#BC1C68]" />
           <div className="flex flex-1 flex-wrap items-center justify-between gap-3">
             <div>
               <AlertTitle>Shipment Booked Successfully</AlertTitle>
               <AlertDescription>
                 Tracking ID:{' '}
-                <span className="font-mono font-bold text-[#14965B]">{bookedParcel.trackingId}</span>{' '}
+                <span className="font-mono font-bold text-[#BC1C68]">{bookedParcel.trackingId}</span>{' '}
                 · Final charge: <strong>₹{bookedParcel.charge}</strong>
               </AlertDescription>
             </div>
             <Link
               to="/my-parcels"
-              className="squircle inline-flex items-center gap-1.5 rounded-[10px] bg-[#1CBC73] px-3 py-1.5 text-xs font-semibold text-[#092216] hover:bg-[#169E60]"
+              className="squircle inline-flex items-center gap-1.5 rounded-[10px] bg-[#BC1C68] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#9D1656]"
             >
               View My Parcels
               <ArrowRight className="h-3.5 w-3.5" />
@@ -280,7 +280,7 @@ function BookParcelPage() {
           </CardContent>
         </Card>
 
-        <Card className="h-fit border-[#1CBC73]/30 bg-white lg:col-span-5">
+        <Card className="h-fit border-[#BC1C68]/30 bg-white lg:col-span-5">
           <CardHeader>
             <CardTitle>Live Booking Summary</CardTitle>
             <CardDescription>Tariff: ₹50 base + ₹20/kg (×1.5 for Express)</CardDescription>
@@ -309,11 +309,11 @@ function BookParcelPage() {
               <span className="font-medium capitalize text-[#1A241F]">{serviceType}</span>
             </div>
 
-            <div className="squircle mt-3 rounded-[10px] border border-[#D5A34A]/50 bg-[#FBF5E8] p-3">
-              <p className="text-xs font-medium uppercase tracking-wide text-[#8F6518]">
+            <div className="squircle mt-3 rounded-[10px] border border-[#E2E4DC] p-3">
+              <p className="text-xs font-medium uppercase tracking-wide text-[#5C6660]">
                 Tariff Estimate
               </p>
-              <p className="mt-1 font-display text-xl font-bold text-[#0B2418]">
+              <p className="mt-1 font-display text-xl font-bold text-[#1A241F]">
                 Estimated charge: ₹{estimatedCharge}
               </p>
             </div>

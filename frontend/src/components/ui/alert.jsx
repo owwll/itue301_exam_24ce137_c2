@@ -8,7 +8,7 @@ const alertVariants = cva(
     variants: {
       variant: {
         default: 'border-[#E2E4DC] bg-white text-[#1A241F]',
-        success: 'border-[#1CBC73]/40 bg-[#ECFAF3] text-[#0B2418]',
+        success: 'border-[#BC1C68]/35 bg-[#FDF2F7] text-[#5E0C33]',
         destructive: 'border-red-300 bg-red-50 text-red-900',
         warning: 'border-[#D5A34A]/50 bg-[#FBF5E8] text-[#7A5412]'
       }

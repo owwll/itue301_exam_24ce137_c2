@@ -66,15 +66,15 @@ const Select = React.forwardRef(
           disabled={disabled}
           onClick={() => !disabled && setOpen((prev) => !prev)}
           className={cn(
-            'squircle flex h-10 w-full items-center justify-between gap-2 rounded-[10px] border border-[#D4D8CE] bg-white px-3 py-2 text-left text-sm text-[#1A241F] transition-colors hover:border-[#1CBC73]/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1CBC73] focus-visible:border-[#1CBC73] disabled:cursor-not-allowed disabled:bg-[#F7F7F2] disabled:opacity-60',
-            open && 'border-[#1CBC73] ring-2 ring-[#1CBC73]/20'
+            'squircle flex h-10 w-full items-center justify-between gap-2 rounded-[10px] border border-[#D4D8CE] bg-white px-3 py-2 text-left text-sm text-[#1A241F] transition-colors hover:border-[#BC1C68]/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#BC1C68] focus-visible:border-[#BC1C68] disabled:cursor-not-allowed disabled:bg-[#F7F7F2] disabled:opacity-60',
+            open && 'border-[#BC1C68] ring-2 ring-[#BC1C68]/20'
           )}
         >
           <span className="truncate">{selectedOption ? selectedOption.label : 'Select...'}</span>
           <ChevronDown
             className={cn(
               'h-4 w-4 shrink-0 text-[#5C6660] transition-transform duration-150',
-              open && 'rotate-180 text-[#14965B]'
+              open && 'rotate-180 text-[#BC1C68]'
             )}
           />
         </button>
@@ -98,8 +98,8 @@ const Select = React.forwardRef(
                     opt.disabled
                       ? 'cursor-not-allowed text-[#9BA39D] opacity-70'
                       : isSelected
-                        ? 'cursor-pointer bg-[#1CBC73] font-semibold text-[#092216]'
-                        : 'cursor-pointer text-[#1A241F] hover:bg-[#F7F7F2] hover:text-[#14965B]'
+                        ? 'cursor-pointer bg-[#BC1C68] font-semibold text-white'
+                        : 'cursor-pointer text-[#1A241F] hover:bg-[#F7F7F2] hover:text-[#BC1C68]'
                   )}
                 >
                   <span className="truncate">{opt.label}</span>

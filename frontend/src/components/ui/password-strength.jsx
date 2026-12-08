@@ -18,7 +18,7 @@ const LEVELS = [
   { label: 'Weak', barColor: 'bg-red-500', textColor: 'text-red-700' },
   { label: 'Fair', barColor: 'bg-orange-500', textColor: 'text-orange-700' },
   { label: 'Good', barColor: 'bg-[#D5A34A]', textColor: 'text-[#8F6518]' },
-  { label: 'Strong', barColor: 'bg-[#1CBC73]', textColor: 'text-[#14965B]' }
+  { label: 'Strong', barColor: 'bg-[#BC1C68]', textColor: 'text-[#BC1C68]' }
 ];
 
 function PasswordStrengthMeter({ password, showChecklist = true }) {
@@ -64,7 +64,7 @@ function PasswordStrengthMeter({ password, showChecklist = true }) {
                 key={r.key}
                 className={cn(
                   'inline-flex items-center gap-1 text-[11px]',
-                  ok ? 'font-medium text-[#14965B]' : 'text-[#5C6660]'
+                  ok ? 'font-medium text-[#BC1C68]' : 'text-[#5C6660]'
                 )}
               >
                 {ok ? <Check className="h-3 w-3" /> : <X className="h-3 w-3 opacity-60" />}

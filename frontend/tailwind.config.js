@@ -11,9 +11,9 @@ export default {
       colors: {
         ivory: '#F7F7F2',
         forest: {
-          DEFAULT: '#1CBC73',
-          dark: '#169E60',
-          light: '#2FD086'
+          DEFAULT: '#BC1C68',
+          dark: '#9D1656',
+          light: '#D12E7B'
         },
         amberAccent: {
           DEFAULT: '#D5A34A',

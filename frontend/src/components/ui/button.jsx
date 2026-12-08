@@ -3,14 +3,14 @@ import { cva } from 'class-variance-authority';
 import { cn } from '@/lib/utils';
 
 const buttonVariants = cva(
-  'squircle inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-[10px] text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1CBC73] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F7F7F2] disabled:pointer-events-none disabled:opacity-50',
+  'squircle inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-[10px] text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#BC1C68] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F7F7F2] disabled:pointer-events-none disabled:opacity-50',
   {
     variants: {
       variant: {
-        default: 'bg-[#1CBC73] text-[#092216] hover:bg-[#169E60] shadow-sm',
-        secondary: 'bg-[#FBF5E8] text-[#0B2418] border border-[#D5A34A]/50 hover:bg-[#F5E9CE]',
-        outline: 'border border-[#1CBC73]/35 bg-white text-[#1A241F] hover:bg-[#F7F7F2]',
-        ghost: 'text-[#14965B] hover:bg-[#1CBC73]/10',
+        default: 'bg-[#BC1C68] text-white hover:bg-[#9D1656] shadow-sm',
+        secondary: 'bg-[#FBF5E8] text-[#5E0C33] border border-[#D5A34A]/50 hover:bg-[#F5E9CE]',
+        outline: 'border border-[#BC1C68]/35 bg-white text-[#1A241F] hover:bg-[#F7F7F2]',
+        ghost: 'text-[#BC1C68] hover:bg-[#BC1C68]/10',
         destructive: 'bg-red-600 text-white hover:bg-red-700 shadow-sm'
       },
       size: {

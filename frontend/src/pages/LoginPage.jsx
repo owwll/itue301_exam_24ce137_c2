@@ -118,45 +118,45 @@ function LoginPage() {
 
   return (
     <div className="min-h-screen bg-[#F7F7F2] lg:grid lg:grid-cols-12">
-      <aside className="flex flex-col justify-between bg-[#1CBC73] px-6 py-10 text-[#092216] lg:col-span-5 lg:px-12 lg:py-14">
+      <aside className="flex flex-col justify-between bg-[#BC1C68] px-6 py-10 text-white lg:col-span-5 lg:px-12 lg:py-14">
         <div>
           <div className="flex items-center gap-3">
-            <div className="squircle rounded-[12px] border border-[#092216]/15 bg-white p-0.5 shadow-sm">
+            <div className="squircle rounded-[12px] border border-white/25 bg-white/15 p-0.5 shadow-sm">
               <SwiftParcelLogo className="h-9 w-9" />
             </div>
             <div>
-              <span className="font-display text-xl font-bold tracking-tight text-[#092216]">SwiftParcel</span>
-              <span className="block text-xs font-medium text-[#092216]/80">Regional Courier Platform</span>
+              <span className="font-display text-xl font-bold tracking-tight text-white">SwiftParcel</span>
+              <span className="block text-xs font-medium text-white/85">Regional Courier Platform</span>
             </div>
           </div>
 
           <div className="mt-12 max-w-md">
-            <h1 className="font-display text-2xl font-bold leading-snug text-[#092216] sm:text-3xl">
+            <h1 className="font-display text-2xl font-bold leading-snug text-white sm:text-3xl">
               Reliable parcel booking and live dispatch tracking.
             </h1>
-            <p className="mt-3 text-sm leading-relaxed text-[#092216]/85">
+            <p className="mt-3 text-sm leading-relaxed text-white/90">
               Book shipments from operational regional hubs, calculate transparent charges upfront,
               and follow every stage from pickup to delivery.
             </p>
           </div>
 
-          <ul className="mt-10 space-y-4 text-sm font-medium text-[#092216]">
+          <ul className="mt-10 space-y-4 text-sm font-medium text-white">
             <li className="flex items-start gap-3">
-              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#092216]" />
+              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-white" />
               <span>Real-time hub availability before booking dispatch</span>
             </li>
             <li className="flex items-start gap-3">
-              <Truck className="mt-0.5 h-4 w-4 shrink-0 text-[#092216]" />
+              <Truck className="mt-0.5 h-4 w-4 shrink-0 text-white" />
               <span>Standard and Express service options with upfront pricing</span>
             </li>
             <li className="flex items-start gap-3">
-              <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-[#092216]" />
+              <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-white" />
               <span>Role-protected workflows for customers, delivery agents, and admins</span>
             </li>
           </ul>
         </div>
 
-        <p className="mt-10 border-t border-[#092216]/15 pt-6 text-xs font-medium text-[#092216]/75">
+        <p className="mt-10 border-t border-white/20 pt-6 text-xs font-medium text-white/80">
           SwiftParcel Operations · Gujarat Regional Network
         </p>
       </aside>
@@ -170,7 +170,7 @@ function LoginPage() {
                 onClick={() => switchMode('login')}
                 className={`squircle rounded-[8px] py-2 text-sm font-medium transition-colors ${
                   mode === 'login'
-                    ? 'bg-white text-[#14965B] shadow-sm'
+                    ? 'bg-white text-[#BC1C68] shadow-sm'
                     : 'text-[#5C6660] hover:text-[#1A241F]'
                 }`}
               >
@@ -181,7 +181,7 @@ function LoginPage() {
                 onClick={() => switchMode('register')}
                 className={`squircle rounded-[8px] py-2 text-sm font-medium transition-colors ${
                   mode === 'register'
-                    ? 'bg-white text-[#14965B] shadow-sm'
+                    ? 'bg-white text-[#BC1C68] shadow-sm'
                     : 'text-[#5C6660] hover:text-[#1A241F]'
                 }`}
               >
@@ -252,7 +252,7 @@ function LoginPage() {
                 <div className="space-y-1.5">
                   <Label htmlFor="phone">Phone Number</Label>
                   <div className="flex items-stretch">
-                    <span className="squircle inline-flex items-center rounded-l-[10px] border border-r-0 border-[#D4D8CE] bg-[#F7F7F2] px-3 text-sm font-medium text-[#14965B] select-none">
+                    <span className="squircle inline-flex items-center rounded-l-[10px] border border-r-0 border-[#D4D8CE] bg-[#F7F7F2] px-3 text-sm font-medium text-[#BC1C68] select-none">
                       +91
                     </span>
                     <Input
