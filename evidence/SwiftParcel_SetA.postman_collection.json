@@ -1,0 +1,102 @@
+{
+  "info": {
+    "name": "SwiftParcel Set A API",
+    "description": "Importable Postman collection for all 8 SwiftParcel REST endpoints (ITUE301 Set A).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000/api/v1" },
+    { "key": "customerToken", "value": "" },
+    { "key": "agentToken", "value": "" },
+    { "key": "hubId", "value": "" },
+    { "key": "parcelId", "value": "" },
+    { "key": "trackingId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "1. Register Customer",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Aarav Patel\",\n  \"email\": \"aarav@example.com\",\n  \"password\": \"StrongPass@123\",\n  \"phone\": \"9876543210\",\n  \"role\": \"admin\"\n}"
+        },
+        "url": "{{baseUrl}}/auth/register"
+      }
+    },
+    {
+      "name": "2. Login",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"aarav@example.com\",\n  \"password\": \"StrongPass@123\"\n}"
+        },
+        "url": "{{baseUrl}}/auth/login"
+      }
+    },
+    {
+      "name": "3. List Hubs (Public)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/hubs"
+      }
+    },
+    {
+      "name": "4. Toggle Hub Operational (Agent)",
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Authorization", "value": "Bearer {{agentToken}}" }],
+        "url": "{{baseUrl}}/hubs/{{hubId}}"
+      }
+    },
+    {
+      "name": "5. Book Parcel (Customer)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{customerToken}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"originHubId\": \"{{hubId}}\",\n  \"destinationCity\": \"Mumbai\",\n  \"weightKg\": 2,\n  \"serviceType\": \"express\",\n  \"charge\": 1\n}"
+        },
+        "url": "{{baseUrl}}/parcels"
+      }
+    },
+    {
+      "name": "6. Get My Parcels (Customer)",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{customerToken}}" }],
+        "url": "{{baseUrl}}/parcels/my"
+      }
+    },
+    {
+      "name": "7. Cancel Own Parcel (Owner only)",
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Authorization", "value": "Bearer {{customerToken}}" }],
+        "url": "{{baseUrl}}/parcels/{{trackingId}}/cancel"
+      }
+    },
+    {
+      "name": "8. Advance Parcel Status (Agent)",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{agentToken}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"in-transit\"\n}"
+        },
+        "url": "{{baseUrl}}/parcels/{{parcelId}}/status"
+      }
+    }
+  ]
+}

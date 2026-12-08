@@ -33,28 +33,28 @@ Source of truth: **ITUE301 Open-Book Practical Examination — Set A: SwiftParce
 - [ ] Record before/after `npm run build` main JS bundle sizes in `README.md` and capture screenshots in `evidence/`
 
 ## Task 3: Express REST API, Middleware Pipeline and JWT Authentication (4 Marks)
-- [ ] `middleware/requestLogger.js`: global `[METHOD] [PATH] [STATUS] [RESPONSE-TIME ms]` using `res.on('finish')`
-- [ ] `middleware/authGuard.js`: verify Bearer JWT, attach `req.user = { id, role }`, return `401` on missing/invalid/expired token
-- [ ] `middleware/authorize.js`: `authorize(...roles)` returns `403` if `req.user.role` is not allowed
-- [ ] `middleware/validateParcel.js`: validate `destinationCity` (non-empty), `weightKg` (number), `serviceType` (allowed) -> `400` before DB call
-- [ ] `404` handler for unknown routes and global error handler returning `{ success: false, message }` with no stack trace
-- [ ] `POST /api/v1/auth/register` (Public, bcrypt hash, role always `customer`, never return password hash)
-- [ ] `POST /api/v1/auth/login` (Public, verify password, issue JWT `{ id, role }` with `1h` expiry)
-- [ ] `GET /api/v1/hubs` (Public) & `PATCH /api/v1/hubs/:id` (Agent)
-- [ ] `POST /api/v1/parcels` (Customer), `GET /api/v1/parcels/my` (Customer), `PATCH /api/v1/parcels/:id/cancel` (Owner only, `403` otherwise), `PATCH /api/v1/parcels/:id/status` (Agent)
-- [ ] Document Richardson Maturity Model level and 2-line justification in `README.md`
+- [x] `middleware/requestLogger.js`: global `[METHOD] [PATH] [STATUS] [RESPONSE-TIME ms]` using `res.on('finish')`
+- [x] `middleware/authGuard.js`: verify Bearer JWT, attach `req.user = { id, role }`, return `401` on missing/invalid/expired token
+- [x] `middleware/authorize.js`: `authorize(...roles)` returns `403` if `req.user.role` is not allowed
+- [x] `middleware/validateParcel.js`: validate `destinationCity` (non-empty), `weightKg` (number), `serviceType` (allowed) -> `400` before DB call
+- [x] `404` handler for unknown routes and global error handler returning `{ success: false, message }` with no stack trace
+- [x] `POST /api/v1/auth/register` (Public, bcrypt hash, role always `customer`, never return password hash)
+- [x] `POST /api/v1/auth/login` (Public, verify password, issue JWT `{ id, role }` with `1h` expiry)
+- [x] `GET /api/v1/hubs` (Public) & `PATCH /api/v1/hubs/:id` (Agent)
+- [x] `POST /api/v1/parcels` (Customer), `GET /api/v1/parcels/my` (Customer), `PATCH /api/v1/parcels/:id/cancel` (Owner only, `403` otherwise), `PATCH /api/v1/parcels/:id/status` (Agent)
+- [x] Document Richardson Maturity Model level and 2-line justification in `README.md`
 
 ## Task 4: MongoDB + Mongoose Schema Design, Validation and Business Rules (4 Marks)
-- [ ] Connect to MongoDB Atlas with Mongoose using `MONGO_URI` from `.env`
-- [ ] `models/Customer.js` (`timestamps: true`): `name`, `email` (unique, lowercase), `password` (`select: false`), `phone`, `role` (`customer | agent | admin`, default `'customer'`)
-- [ ] `models/Hub.js` (`timestamps: true`): `name`, `city`, `pincode` (6-digit regex), `isOperational` (Boolean, default `true`)
-- [ ] `models/Parcel.js` (`timestamps: true`): `trackingId` (unique), `customerId`, `originHubId`, `destinationCity`, `weightKg` (min 0.1, max 30), `serviceType`, `charge` (min 0), `status` (default `'booked'`), plus compound index `{ customerId: 1, createdAt: -1 }`
-- [ ] Seed script (`backend/scripts/`) for at least 3 hubs (one with `isOperational: false`) and agent/test accounts
-- [ ] `POST /api/v1/parcels`: validate operational origin hub (`400` otherwise), compute `charge` on server, generate unique `trackingId` (`SP...`), return `201`
-- [ ] `PATCH /api/v1/parcels/:id/cancel`: only allowed when `status === 'booked'` (`400` otherwise)
-- [ ] `PATCH /api/v1/parcels/:id/status`: forward-only transitions `booked -> in-transit -> out-for-delivery -> delivered` (`400` otherwise)
-- [ ] `GET /api/v1/parcels/my`: filter by `req.user.id`, sort newest first, `.populate('originHubId', 'name city')`
-- [ ] Map Mongoose `ValidationError` -> `400`, duplicate key `11000` -> `409`, `CastError` -> `400`
+- [x] Connect to MongoDB Atlas with Mongoose using `MONGO_URI` from `.env`
+- [x] `models/Customer.js` (`timestamps: true`): `name`, `email` (unique, lowercase), `password` (`select: false`), `phone`, `role` (`customer | agent | admin`, default `'customer'`)
+- [x] `models/Hub.js` (`timestamps: true`): `name`, `city`, `pincode` (6-digit regex), `isOperational` (Boolean, default `true`)
+- [x] `models/Parcel.js` (`timestamps: true`): `trackingId` (unique), `customerId`, `originHubId`, `destinationCity`, `weightKg` (min 0.1, max 30), `serviceType`, `charge` (min 0), `status` (default `'booked'`), plus compound index `{ customerId: 1, createdAt: -1 }`
+- [x] Seed script (`backend/scripts/`) for at least 3 hubs (one with `isOperational: false`)
+- [x] `POST /api/v1/parcels`: validate operational origin hub (`400` otherwise), compute `charge` on server, generate unique `trackingId` (`SP...`), return `201`
+- [x] `PATCH /api/v1/parcels/:id/cancel`: only allowed when `status === 'booked'` (`400` otherwise)
+- [x] `PATCH /api/v1/parcels/:id/status`: forward-only transitions `booked -> in-transit -> out-for-delivery -> delivered` (`400` otherwise)
+- [x] `GET /api/v1/parcels/my`: filter by `req.user.id`, sort newest first, `.populate('originHubId', 'name city')`
+- [x] Map Mongoose `ValidationError` -> `400`, duplicate key `11000` -> `409`, `CastError` -> `400`
 
 ## Task 5: Caching, Event-Driven Asynchronous Processing and Scaling Analysis (4 Marks)
 - [ ] `node-cache` (60s TTL, key `'hubs:all'`) on `GET /api/v1/hubs` with `X-Cache: MISS` / `HIT` header

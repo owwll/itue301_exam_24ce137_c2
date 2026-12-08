@@ -55,7 +55,8 @@ npm run dev
 
 ## Task 3: Richardson Maturity Model Analysis
 
-> To be populated after Task 3 REST API implementation.
+**Level Reached: Level 2 (HTTP Verbs & Status Codes)**  
+The SwiftParcel API exposes distinct resource URIs (`/api/v1/auth`, `/api/v1/hubs`, `/api/v1/parcels`) and uses standard HTTP verbs (`GET`, `POST`, `PATCH`) with semantic HTTP status codes (`200`, `201`, `400`, `401`, `403`, `404`, `409`, `500`). It does not include HATEOAS hypermedia links in responses, so it stops at Level 2 rather than Level 3.
 
 ## Task 5(b): In-Memory Cache Response Time Evidence (`GET /api/v1/hubs`)
 
