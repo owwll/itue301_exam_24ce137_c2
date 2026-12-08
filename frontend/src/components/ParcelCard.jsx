@@ -25,7 +25,7 @@ function ParcelCard({
   const isBooked = status === 'booked';
 
   return (
-    <HoverBorderCard className="flex flex-col justify-between p-5">
+    <HoverBorderCard className="flex flex-col justify-between p-4">
       <div>
         <div className="flex flex-wrap items-start justify-between gap-2">
           <div>

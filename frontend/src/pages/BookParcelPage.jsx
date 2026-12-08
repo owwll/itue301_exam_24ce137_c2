@@ -181,7 +181,7 @@ function BookParcelPage() {
               </Alert>
             )}
 
-            <form onSubmit={handleSubmit} className="space-y-4" noValidate>
+            <form onSubmit={handleSubmit} className="space-y-3" noValidate>
               <div className="space-y-1.5">
                 <Label htmlFor="originHub">Origin Hub</Label>
                 {hubsLoading ? (
@@ -281,11 +281,11 @@ function BookParcelPage() {
         </Card>
 
         <Card className="h-fit border-[#253D32]/20 bg-white lg:col-span-5">
-          <CardHeader className="border-b border-[#EEF0E9] pb-4">
+          <CardHeader className="border-b border-[#EEF0E9] pb-3">
             <CardTitle>Live Booking Summary</CardTitle>
             <CardDescription>Tariff: ₹50 base + ₹20/kg (×1.5 for Express)</CardDescription>
           </CardHeader>
-          <CardContent className="space-y-3 pt-4 text-sm">
+          <CardContent className="space-y-2.5 pt-3 text-sm">
             <div className="flex justify-between">
               <span className="text-[#5C6660]">Origin Hub</span>
               <span className="font-medium text-[#1A241F]">
@@ -309,7 +309,7 @@ function BookParcelPage() {
               <span className="font-medium capitalize text-[#1A241F]">{serviceType}</span>
             </div>
 
-            <div className="mt-4 rounded-md border border-[#D5A34A]/50 bg-[#FBF5E8] p-4">
+            <div className="mt-3 rounded-lg border border-[#D5A34A]/50 bg-[#FBF5E8] p-3">
               <p className="text-xs font-medium uppercase tracking-wide text-[#8F6518]">
                 Tariff Estimate
               </p>

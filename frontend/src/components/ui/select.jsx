@@ -66,7 +66,7 @@ const Select = React.forwardRef(
           disabled={disabled}
           onClick={() => !disabled && setOpen((prev) => !prev)}
           className={cn(
-            'flex h-10 w-full items-center justify-between gap-2 rounded-md border border-[#D4D8CE] bg-white px-3 py-2 text-left text-sm text-[#1A241F] transition-colors hover:border-[#253D32]/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#253D32] focus-visible:border-[#253D32] disabled:cursor-not-allowed disabled:bg-[#F7F7F2] disabled:opacity-60',
+            'flex h-10 w-full items-center justify-between gap-2 rounded-lg border border-[#D4D8CE] bg-white px-3 py-2 text-left text-sm text-[#1A241F] transition-colors hover:border-[#253D32]/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#253D32] focus-visible:border-[#253D32] disabled:cursor-not-allowed disabled:bg-[#F7F7F2] disabled:opacity-60',
             open && 'border-[#253D32] ring-2 ring-[#253D32]/20'
           )}
         >

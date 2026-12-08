@@ -251,7 +251,7 @@ function LoginPage() {
                 <div className="space-y-1.5">
                   <Label htmlFor="phone">Phone Number</Label>
                   <div className="flex items-stretch">
-                    <span className="inline-flex items-center rounded-l-md border border-r-0 border-[#D4D8CE] bg-[#F7F7F2] px-3 text-sm font-medium text-[#253D32] select-none">
+                    <span className="inline-flex items-center rounded-l-lg border border-r-0 border-[#D4D8CE] bg-[#F7F7F2] px-3 text-sm font-medium text-[#253D32] select-none">
                       +91
                     </span>
                     <Input
